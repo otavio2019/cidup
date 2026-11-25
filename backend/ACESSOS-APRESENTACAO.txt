@@ -1,0 +1,27 @@
+CidUp — Acessos rápidos para apresentação
+
+Sistema publicado:
+https://cidup.vercel.app/login
+
+E-mail do responsável:
+responsavel@cidup.local
+
+Links do projeto:
+
+Supabase — Banco de dados:
+https://supabase.com/dashboard/project/ccoqaxglvhucrqobdhme
+
+GitHub — Repositório do código:
+https://github.com/otavio2019/cidup.git
+
+Notion — Relatório de Testes — Sprint 5:
+https://app.notion.com/p/Relat-rio-de-Testes-Sprint-5-8839426ea8238351b91901d4f6786a48
+
+Docs UX — Documento de UX:
+https://docs.google.com/document/d/15kE7gTI84kkqiW7bVPRt0fUMCPV5d0GJWKyI2Otqwaw/edit?usp=sharing
+
+Trello — Quadro do projeto:
+https://trello.com/invite/b/6a7757eb1e972036bc7df0a8/ATTI9947286c55b413ba6fd513954505603d1E87E9FA/cidup-sist-de-den-urbanas
+
+Dossiê — Dossiê do projeto:
+https://docs.google.com/document/d/19TKKOkI6GHULnc7oNULmWGJOYiZUO2GC/edit?usp=sharing&ouid=109472307025262412557&rtpof=true&sd=true
