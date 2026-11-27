@@ -56,14 +56,8 @@ test('notificações são criadas e isoladas por cidadão e responsável', async
   assert.equal(notifications.get(responsibleNotificationId)?.lida, true)
 })
 
-test('recuperação de senha e histórico notificam os destinatários corretos', async () => {
+test('histórico notifica o cidadão correto', async () => {
   notifications.clear()
-  const recovery = await callApi('/api/auth/forgot-password', {
-    method: 'POST',
-    body: JSON.stringify({ cpf: '52998224725' }),
-  })
-  assert.equal(recovery.status, 202)
-  assert.ok([...notifications.values()].some((item) => item.tipo === 'PASSWORD_RECOVERY' && item.id_responsavel === 99))
 
   const history = await callApi('/api/historicos', {
     method: 'POST',

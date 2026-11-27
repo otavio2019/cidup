@@ -31,7 +31,7 @@ function secretKey(secret: string) {
 
 // O QUE FAZ: cria o token (JWT) assinado com id, emissor, público e expiração de 15 min.
 // QUEM USA: backend/src/routes/auth/login.ts (cidadão e responsável),
-//   backend/src/routes/auth/passwordRecovery.ts (change-temporary-password) e backend/tests.
+//   backend/src/routes/auth/passwordRecovery.ts (token por e-mail) e backend/tests.
 // CHAMA: secretKey. O token vai no cookie AUTH_COOKIE_NAME (lido por requireAuthentication).
 // principalType: CITIZEN, RESPONSIBLE ou PASSWORD_CHANGE_REQUIRED (senha temporária).
 export async function createAuthToken(userId: number, secret: string, principalType: AuthPrincipalType = 'CITIZEN') {

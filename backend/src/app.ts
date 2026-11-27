@@ -12,7 +12,6 @@ import { registerPasswordRecoveryRoutes } from './rotas/auth/passwordRecovery.js
 import { registerRegisterRoutes } from './rotas/auth/register.js'
 import { registerSessionRoutes } from './rotas/auth/session.js'
 import { registerOrganizationRoutes } from './rotas/admin/organizations.js'
-import { registerPasswordRecoveryRequestRoutes } from './rotas/admin/passwordRecoveryRequests.js'
 import { registerNotificationRoutes } from './rotas/notifications.js'
 import { registerAiDraftRoutes } from './rotas/usuario/aiDraft.js'
 import { registerComplaintRoutes } from './rotas/usuario/complaints.js'
@@ -130,7 +129,6 @@ export function createApp(
   registerLoginRoutes(context)
   registerSessionRoutes(context)
   // admin
-  registerPasswordRecoveryRequestRoutes(context)
   registerOrganizationRoutes(context)
   registerNotificationRoutes(context)
   // usuario

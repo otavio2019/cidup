@@ -11,8 +11,7 @@ export function isResponsibleRequest(request: express.Request) {
 }
 
 // Middleware "authenticate" = login válido (auth.ts) + senha temporária já trocada.
-// Se must_change_password for true, bloqueia com 403 (PASSWORD_CHANGE_REQUIRED),
-// exceto em /api/auth/session e /api/auth/change-temporary-password.
+// Se must_change_password for true, bloqueia com 403 (PASSWORD_CHANGE_REQUIRED).
 // QUEM USA: quase todas as rotas /api (ver "MIDDLEWARE:" em cada rota).
 export function createAuthenticate(secret: string, database: PrismaClient): express.RequestHandler {
   const verifyAuthentication = requireAuthentication(secret)
@@ -22,9 +21,7 @@ export function createAuthenticate(secret: string, database: PrismaClient): expr
         next(error)
         return
       }
-      if (readAuthPrincipalType(request) === 'RESPONSIBLE' ||
-          request.path === '/api/auth/session' ||
-          request.path === '/api/auth/change-temporary-password') {
+      if (readAuthPrincipalType(request) === 'RESPONSIBLE' || request.path === '/api/auth/session') {
         next()
         return
       }
