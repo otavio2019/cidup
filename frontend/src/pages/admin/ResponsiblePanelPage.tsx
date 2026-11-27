@@ -87,17 +87,15 @@ function ResponsiblePanelPage() {
     let active = true
     const loadPanelData = async () => {
       try {
-        const [complaintData, organizationData, sessionData, recoveryData] = await Promise.all([
+        const [complaintData, organizationData, sessionData] = await Promise.all([
           apiRequest<{ complaints: ApiComplaint[] }>('/api/complaints'),
           apiRequest<{ orgaos: Organization[] }>('/api/orgaos'),
           apiRequest<{ user: ResponsibleProfile }>('/api/auth/session'),
-          apiRequest<{ requests: PasswordRecoveryRequest[] }>('/api/admin/password-recovery-requests'),
         ])
         if (!active) return
         setComplaints(complaintData.complaints.map(mapApiComplaint))
         setOrganizations(organizationData.orgaos)
         setProfile(sessionData.user)
-        setRecoveryRequests(recoveryData.requests)
         setLoadError('')
       } catch (error) {
         if (!active) return
