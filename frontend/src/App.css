@@ -924,9 +924,16 @@ a {
   border-bottom: 1px solid #e2e8e5;
 }
 
+.complaint-detail-protocol-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
 .complaint-detail-heading .complaint-protocol {
   display: inline-block;
-  margin-top: 12px;
 }
 
 .complaint-detail-list {

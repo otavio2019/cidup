@@ -148,11 +148,13 @@ function Header() {
 								<div>
 									<p className="complaint-kicker">DETALHES DA DENÚNCIA</p>
 									<h2 id="complaint-details-title">{complaint.type.name || 'Denúncia'}</h2>
-									<span className="complaint-protocol">{complaint.protocol}</span>
+									<div className="complaint-detail-protocol-row">
+										<span className="complaint-protocol">{complaint.protocol}</span>
+										<span className={`status ${statusClasses[status] ?? 'status-received'}`}>{status}</span>
+									</div>
 									<p className="complaint-related-categories">{complaint.categories.join(', ')}</p>
 								</div>
 								<div className="complaint-detail-heading-actions">
-									<span className={`status ${statusClasses[status] ?? 'status-received'}`}>{status}</span>
 										<button className="secondary-action complaint-detail-print" type="button" onClick={() => window.print()}>
 											Imprimir protocolo / Salvar em PDF
 										</button>

@@ -1,18 +1,18 @@
 /* Tokens de cor e layout base compartilhados pela experiência do cidadão. */
 :root {
-  --citizen-ink: #13314c;
-  --citizen-blue: #1564c0;
-  --citizen-muted: #667789;
-  --citizen-canvas: #f2f6fb;
-  --citizen-line: #d5dce6;
-  --citizen-card-radius: 14px;
-  --citizen-card-shadow: 0 6px 18px rgba(19, 49, 76, 0.06);
+  --citizen-ink: var(--color-text);
+  --citizen-blue: var(--color-primary);
+  --citizen-muted: var(--color-text-muted);
+  --citizen-canvas: var(--color-canvas);
+  --citizen-line: var(--color-border);
+  --citizen-card-radius: var(--radius-lg);
+  --citizen-card-shadow: var(--shadow-card);
   /* Antonio - Atividade 1: paleta única de cores dos status, usada nos cards de resumo da tela inicial do cidadão. */
-  --status-recebida: #6366f1;
-  --status-em-analise: #2563eb;
-  --status-em-atendimento: #d97706;
-  --status-resolvida: #16a34a;
-  --status-negada: #dc2626;
+  --status-recebida: var(--color-info);
+  --status-em-analise: var(--color-primary);
+  --status-em-atendimento: var(--color-warning);
+  --status-resolvida: var(--color-success);
+  --status-negada: var(--color-danger);
   /* Antonio - Atividade 7: largura máxima única do conteúdo do cabeçalho e das telas do cidadão no desktop (antes cada tela tinha a sua: 1190px, 1040px, 1000px, 850px; o cabeçalho não tinha limite). */
   --citizen-container-width: 1320px;
   /* Antonio - Atividade 7: margem lateral única, igual ao padding lateral que o cabeçalho já usava (clamp(22px, 4vw, 58px)). */
@@ -40,9 +40,9 @@
   min-height: 108px;
   gap: 34px;
   padding: 12px clamp(22px, 4vw, 58px);
-  border-bottom: 1px solid #d8d8d8;
+  border-bottom: 1px solid var(--color-border);
   background: #fff;
-  box-shadow: 0 4px 18px rgba(19, 49, 76, 0.06);
+  box-shadow: 0 2px 12px rgb(23 43 61 / 5%);
 }
 
 .citizen-header .dashboard-brand {
@@ -59,7 +59,7 @@
   height: 40px;
   flex: 0 0 106px;
   padding: 3px 7px;
-  border-radius: 7px;
+  border-radius: var(--radius-sm);
   background: var(--citizen-ink);
   object-fit: contain;
 }
@@ -89,13 +89,17 @@
 .citizen-header .dashboard-nav a {
   padding: 40px 0 10px;
   border-bottom-width: 2px;
-  color: #222b35;
+  color: var(--color-text-secondary);
   font-size: 16px;
   font-weight: 650;
   white-space: nowrap;
 }
 
-.citizen-header .dashboard-nav a:hover,
+.citizen-header .dashboard-nav a:hover {
+  color: var(--citizen-blue);
+  border-bottom-color: transparent;
+}
+
 .citizen-header .dashboard-nav a.active {
   color: var(--citizen-blue);
   border-bottom-color: var(--citizen-blue);
@@ -104,9 +108,9 @@
 .citizen-header .profile-button {
   padding: 12px 15px;
   border: 1px solid #edf0f3;
-  border-radius: 5px;
+  border-radius: var(--radius-sm);
   color: var(--citizen-ink);
-  background: #f5f7fa;
+  background: #f4f7fb;
   font-size: 15px;
   white-space: nowrap;
 }
@@ -136,7 +140,7 @@
   gap: 6px;
   padding: 7px 10px;
   border: 1px solid #c9d9e8;
-  border-radius: 7px;
+  border-radius: var(--radius-sm);
   color: var(--citizen-blue);
   background: #f7fbff;
   font: inherit;
@@ -172,7 +176,7 @@
   max-width: 250px;
   padding: 8px 10px;
   border: 1px solid #b9d8c0;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   color: #245b2d;
   background: #f3fbf4;
   font-size: 12px;
@@ -184,9 +188,9 @@
 
 .dashboard-content {
   grid-template-columns: minmax(0, 1.65fr) minmax(280px, 1fr);
-  gap: clamp(24px, 5vw, 70px);
-  max-width: 1190px;
-  padding: 48px 24px 24px;
+  gap: clamp(24px, 4vw, 56px);
+  max-width: 1320px;
+  padding: 40px clamp(22px, 4vw, 58px) 24px;
 }
 
 .dashboard-utility-grid {
@@ -199,11 +203,11 @@
 }
 
 .dashboard-utility-card {
-  padding: 24px;
-  border: 1px solid #e2eaf2;
-  border-radius: 14px;
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
   background: #fff;
-  box-shadow: 0 6px 18px rgba(19, 49, 76, 0.04);
+  box-shadow: var(--shadow-card);
 }
 
 .dashboard-utility-card h2 {
@@ -214,7 +218,7 @@
 
 .dashboard-utility-card > p:not(.complaint-kicker) {
   margin: 0 0 14px;
-  color: #56697b;
+  color: var(--color-text-secondary);
   font-size: 14px;
   line-height: 1.5;
 }
@@ -226,8 +230,8 @@
 
 .help-list details {
   padding: 12px 14px;
-  border: 1px solid #e2eaf2;
-  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
   background: #f8fbff;
 }
 
@@ -240,7 +244,7 @@
 
 .help-list details p {
   margin: 10px 0 0;
-  color: #56697b;
+  color: var(--color-text-secondary);
   font-size: 13px;
   line-height: 1.5;
 }
@@ -284,21 +288,24 @@
 
 .welcome-section h2 {
   color: var(--citizen-ink);
-  font-size: 37px;
+  font-size: clamp(30px, 3vw, 38px);
+  font-weight: 700;
+  line-height: 1.15;
   letter-spacing: 0;
 }
 
 .welcome-section p {
   margin-top: 0;
-  color: #526578;
-  font-size: 19px;
+  color: var(--color-text-secondary);
+  font-size: 17px;
+  line-height: 1.55;
 }
 
 .report-card {
   min-height: 100px;
   gap: 18px;
   padding: 18px 22px;
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
   background: linear-gradient(135deg, #176dc9 0%, #1255a7 100%);
   box-shadow: 0 12px 24px rgba(21, 100, 192, 0.16);
 }
@@ -328,8 +335,9 @@
   margin: 16px 0;
   padding: 20px;
   border: 0;
-  border-radius: 7px;
-  background: #f5faff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
   box-shadow: none;
 }
 
@@ -345,6 +353,7 @@
   min-height: 90px;
   padding: 10px;
   border-radius: 5px;
+  background: #f5faff;
   font-size: 14px;
 }
 
@@ -359,8 +368,8 @@
 .dashboard-drafts-shortcut {
   margin: 18px 0;
   padding: 20px;
-  border: 1px solid #e2eaf2;
-  border-radius: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
   background: #fff;
   box-shadow: 0 6px 18px rgba(19, 49, 76, 0.04);
 }
@@ -382,7 +391,7 @@
 .public-complaints-map-heading p:last-child,
 .dashboard-drafts-shortcut p:last-child {
   margin: 6px 0 0;
-  color: var(--citizen-muted);
+  color: var(--color-text-secondary);
   font-size: 13px;
   line-height: 1.45;
 }
@@ -393,8 +402,8 @@
   height: 360px;
   margin-top: 16px;
   overflow: hidden;
-  border: 1px solid #d5e0ea;
-  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
 }
 
 .public-complaints-map-canvas {
@@ -450,19 +459,19 @@
 
 .summary-grid {
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 12px;
-  margin: 18px 0;
+  gap: var(--space-4);
+  margin: var(--space-5) 0;
 }
 
 .summary-card {
   min-width: 0;
   min-height: 160px;
-  padding: 12px;
-  border: 1px solid #e2eaf2;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
   border-left-width: 4px;
-  border-radius: 14px;
+  border-radius: var(--radius-md);
   background: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 6px 16px rgba(19, 49, 76, 0.05);
+  box-shadow: var(--shadow-card);
   transition: transform 160ms ease, box-shadow 160ms ease;
 }
 
@@ -486,7 +495,9 @@
 }
 
 .summary-card strong {
-  font-size: 31px;
+  color: var(--color-text);
+  font-size: 30px;
+  font-weight: 700;
   line-height: 1.15;
 }
 
@@ -557,13 +568,17 @@
 }
 
 .complaints-section {
-  padding: 18px;
-  border-radius: 6px;
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
   box-shadow: none;
 }
 
 .section-heading h3 {
-  font-size: 18px;
+  color: var(--color-text);
+  font-size: 20px;
+  font-weight: 700;
 }
 
 .dashboard-sidebar {
@@ -581,7 +596,8 @@
 .city-card {
   min-height: 0;
   padding: 19px;
-  border-radius: 6px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
   background: #fff;
 }
 
@@ -590,19 +606,21 @@
 }
 
 .city-card p {
+  color: var(--color-text-secondary);
   font-size: 14px;
   line-height: 1.5;
 }
 
 .sidebar-menu {
-  border-radius: 6px;
-  box-shadow: none;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
 }
 
 .sidebar-menu a,
 .logout-button {
-  padding: 14px;
-  border-color: #e1e6eb;
+  padding: var(--space-4);
+  border-color: var(--color-border);
 }
 
 .sidebar-menu a > span {
@@ -610,10 +628,12 @@
 }
 
 .sidebar-menu strong {
+  color: var(--color-text);
   font-size: 15px;
 }
 
 .sidebar-menu small {
+  color: var(--color-text-muted);
   font-size: 12px;
 }
 
@@ -637,14 +657,16 @@
 .complaint-detail-heading h2,
 .profile-heading h2 {
   color: var(--citizen-ink);
-  font-size: 35px;
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 700;
+  line-height: 1.2;
   letter-spacing: 0;
 }
 
 .my-complaints-heading > div > p:last-child,
 .complaints-empty-state p {
   margin-top: 3px;
-  color: #56697b;
+  color: var(--color-text-secondary);
   font-size: 15px;
 }
 
@@ -676,10 +698,10 @@
 .complaints-empty-state {
   min-height: 210px;
   padding: 24px;
-  border: 1px solid #e2eaf2;
-  border-radius: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
   background: #fff;
-  box-shadow: 0 6px 18px rgba(19, 49, 76, 0.04);
+  box-shadow: var(--shadow-card);
 }
 
 .complaints-empty-state > span {
@@ -698,10 +720,10 @@
 
 .my-complaints-list {
   overflow: hidden;
-  border: 1px solid #e2eaf2;
-  border-radius: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
   background: #fff;
-  box-shadow: 0 6px 18px rgba(19, 49, 76, 0.04);
+  box-shadow: var(--shadow-card);
 }
 
 .my-complaint-item {
@@ -781,15 +803,15 @@
 
 .profile-panel {
   padding: 8px 32px 24px;
-  border: 1px solid #e2eaf2;
-  border-radius: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
   background: #fff;
-  box-shadow: 0 6px 18px rgba(19, 49, 76, 0.04);
+  box-shadow: var(--shadow-card);
 }
 
 .profile-field {
   padding: 14px 0 10px;
-  border-bottom-color: #777;
+  border-bottom-color: var(--color-border);
 }
 
 .profile-field dt {
@@ -840,7 +862,9 @@
 .review-shell .location-heading h1 {
   margin-bottom: 3px;
   color: var(--citizen-ink);
-  font-size: 35px;
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 700;
+  line-height: 1.2;
   letter-spacing: 0;
 }
 
@@ -862,11 +886,11 @@
 .location-card,
 .map-placeholder,
 .review-card {
-  padding: 18px 22px;
-  border: 1px solid #e2eaf2;
-  border-radius: 14px;
+  padding: var(--space-5) var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
   background: #fff;
-  box-shadow: 0 8px 22px rgba(19, 49, 76, 0.05);
+  box-shadow: var(--shadow-card);
 }
 
 .form-section-title {
@@ -877,7 +901,7 @@
 .form-section-title > span {
   width: 32px;
   height: 32px;
-  border-radius: 5px;
+  border-radius: var(--radius-sm);
   color: var(--citizen-blue);
   background: #e5efff;
   font-size: 14px;
@@ -910,8 +934,8 @@
 .complaint-field input,
 .complaint-field select,
 .complaint-field textarea {
-  border: 1px solid #d7e1eb;
-  border-radius: 9px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
   background: #fff;
   font-size: 14px;
   transition: border-color 160ms ease, box-shadow 160ms ease;
@@ -922,7 +946,7 @@
 .complaint-field textarea:focus {
   border-color: var(--citizen-blue);
   outline: 0;
-  box-shadow: 0 0 0 3px rgba(21, 100, 192, 0.13);
+  box-shadow: 0 0 0 3px rgb(21 94 154 / 14%);
 }
 
 .complaint-field input,
@@ -937,7 +961,7 @@
 }
 
 .complaint-field .complaint-category-label {
-  color: #263238;
+  color: var(--color-text);
   font-size: 14px;
   font-weight: 750;
 }
@@ -1255,7 +1279,7 @@
 .login-story-footer {
   padding: 8px 10px;
   border: 1px solid rgb(255 255 255 / 22%);
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   font-size: 12px;
   width: fit-content;
 }
@@ -1278,11 +1302,15 @@
 .login-panel-header h2 {
   margin-bottom: 3px;
   color: var(--citizen-ink);
-  font-size: 33px;
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 700;
+  line-height: 1.2;
   letter-spacing: 0;
 }
 
 .login-panel-header > p:last-child {
+  color: var(--color-text-secondary);
+  line-height: 1.55;
   font-size: 14px;
 }
 
@@ -1302,7 +1330,7 @@
 .input-wrap {
   min-height: 46px;
   padding: 0 9px;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   background: #f2f6ff;
 }
 
@@ -1322,14 +1350,14 @@
   min-height: 48px;
   margin-top: 1px;
   padding: 10px 14px;
-  border-radius: 5px;
-  background: #0873c4;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
   box-shadow: none;
   font-size: 15px;
 }
 
 .login-button:hover {
-  background: #075fa4;
+  background: var(--color-primary-hover);
   box-shadow: none;
   transform: none;
 }
@@ -1358,9 +1386,9 @@
   min-height: 32px;
   padding: 4px 10px;
   border: 1px solid rgba(8, 115, 196, 0.3);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: #eef6ff;
-  color: #075fa4;
+  color: var(--color-primary-hover);
   font-weight: 800;
   white-space: nowrap;
 }
@@ -1375,6 +1403,7 @@
 
 .login-privacy {
   margin-top: 12px;
+  color: var(--color-text-muted);
   font-size: 11px;
 }
 

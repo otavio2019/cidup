@@ -13,53 +13,57 @@
   .rp-detail-heading h1 {
     margin: 0;
     color: var(--rp-ink);
-    font-size: 25px;
+    font-size: clamp(26px, 2.4vw, 32px);
+    font-weight: 700;
     line-height: 1.2;
+    letter-spacing: -0.025em;
   }
 
   .rp-page-heading p,
   .rp-detail-heading p {
     margin: 5px 0 0;
     color: var(--rp-muted);
-    font-size: 12px;
+    font-size: 14px;
+    line-height: 1.5;
   }
 
   .rp-metric-grid,
   .rp-report-metrics {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 18px;
-    margin-bottom: 23px;
+    gap: 16px;
+    margin-bottom: 24px;
   }
 
   .rp-metric {
     display: flex;
-    min-height: 96px;
+    min-height: 112px;
     flex-direction: column;
     justify-content: center;
-    padding: 13px 14px;
+    padding: 16px;
     border: 1px solid var(--rp-line);
     border-left: 4px solid var(--rp-blue);
-    border-radius: 7px;
+    border-radius: var(--radius-md);
     background: var(--rp-paper);
   }
 
   .rp-metric > span {
     color: var(--rp-muted);
-    font-size: 10px;
-    font-weight: 650;
+    font-size: 12px;
+    font-weight: 600;
   }
 
   .rp-metric > strong {
     margin-top: 3px;
-    font-size: 22px;
+    font-size: 26px;
+    font-weight: 700;
     line-height: 1.1;
   }
 
   .rp-metric > small {
     margin-top: 5px;
     color: var(--rp-muted);
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .rp-metric-gold { border-left-color: #df9f16; }
@@ -76,14 +80,15 @@
   .rp-panel {
     min-width: 0;
     border: 1px solid var(--rp-line);
-    border-radius: 9px;
+    border-radius: var(--radius-md);
     background: var(--rp-paper);
   }
 
   .rp-panel h2 {
     margin: 0;
     color: var(--rp-ink);
-    font-size: 14px;
+    font-size: 16px;
+    font-weight: 650;
     line-height: 1.3;
   }
 
