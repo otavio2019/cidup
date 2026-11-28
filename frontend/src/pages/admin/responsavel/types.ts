@@ -17,7 +17,6 @@ export type AdminComplaint = {
   protocol: string
   title: string
   description: string
-  neighborhood: string
   date: string
   createdAt: string
   status: ComplaintStatus
@@ -66,15 +65,6 @@ export type ApiComplaint = {
 }
 
 export type Organization = { id_orgao: number; nome: string; descricao: string }
-
-export type PasswordRecoveryRequest = {
-  id: number
-  requestedAt: string
-  citizen: string
-  email: string
-  phone: string | null
-  cpf: string | null
-}
 
 export type ResponsibleProfile = {
   name: string

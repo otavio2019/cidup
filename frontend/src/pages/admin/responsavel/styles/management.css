@@ -21,16 +21,14 @@
     border-bottom: 0;
   }
 
-  .rp-type-number {
-    display: grid;
+  .rp-type-icon {
+    display: block;
     width: 40px;
     height: 40px;
-    place-items: center;
+    padding: 8px;
     border-radius: 9px;
-    color: var(--rp-blue);
     background: #eaf4fb;
-    font-size: 13px;
-    font-weight: 750;
+    object-fit: contain;
   }
 
   .rp-type-copy strong,

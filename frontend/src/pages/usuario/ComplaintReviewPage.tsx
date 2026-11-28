@@ -186,7 +186,7 @@ function ComplaintReviewPage() {
         protocol: data.complaint.protocol,
         registeredAt: data.complaint.createdAt,
         status: ({
-          RECEIVED: 'Recebida',
+          RECEIVED: 'Enviada',
           IN_ANALYSIS: 'Em análise',
           FORWARDED: 'Em atendimento',
           IN_SERVICE: 'Em atendimento',

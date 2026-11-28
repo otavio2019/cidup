@@ -1,7 +1,7 @@
 import { jsPDF } from 'jspdf'
 
 const rotulosDeStatus: Record<string, string> = {
-  RECEIVED: 'Recebida',
+  RECEIVED: 'Enviada',
   IN_ANALYSIS: 'Em análise',
   FORWARDED: 'Encaminhada',
   IN_SERVICE: 'Em atendimento',

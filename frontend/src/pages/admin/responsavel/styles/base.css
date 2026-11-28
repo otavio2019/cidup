@@ -39,6 +39,10 @@
     color: #ffffff;
   }
 
+  .rp-mobile-menu-toggle {
+    display: none;
+  }
+
   .rp-brand-mark {
     display: grid;
     width: 23px;

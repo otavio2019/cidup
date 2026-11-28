@@ -365,7 +365,7 @@
 }
 
 .public-complaints-map-section,
-.dashboard-drafts-shortcut {
+.dashboard-archived-section {
   margin: 18px 0;
   padding: 20px;
   border: 1px solid var(--color-border);
@@ -375,7 +375,7 @@
 }
 
 .public-complaints-map-heading,
-.dashboard-drafts-shortcut {
+.dashboard-archived-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -383,17 +383,71 @@
 }
 
 .public-complaints-map-heading h2,
-.dashboard-drafts-shortcut h3 {
+.dashboard-archived-heading h3 {
   margin: 0;
   color: var(--citizen-ink);
 }
 
 .public-complaints-map-heading p:last-child,
-.dashboard-drafts-shortcut p:last-child {
+.dashboard-archived-heading p:last-child {
   margin: 6px 0 0;
   color: var(--color-text-secondary);
   font-size: 13px;
   line-height: 1.45;
+}
+
+.dashboard-archived-count {
+  display: grid;
+  min-width: 38px;
+  height: 38px;
+  place-items: center;
+  padding: 0 10px;
+  border-radius: 999px;
+  color: var(--citizen-blue);
+  background: #eef6fc;
+  font-weight: 750;
+}
+
+.dashboard-archived-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.dashboard-archived-item {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.dashboard-archived-item .complaint-details-link {
+  justify-self: start;
+}
+
+.dashboard-archived-copy {
+  min-width: 0;
+}
+
+.dashboard-archived-copy h4 {
+  margin: 6px 0 4px;
+  color: var(--citizen-ink);
+}
+
+.dashboard-archived-copy p,
+.dashboard-archived-copy small,
+.dashboard-archived-empty {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+.dashboard-archived-copy p {
+  margin: 0 0 5px;
+}
+
+.dashboard-archived-empty {
+  margin: 16px 0 0;
 }
 
 /* Antonio - Atividade 13: removida a regra .public-complaints-map-count do selo "X no mapa" (original: pílula azul, padding 7px 10px, fundo #eef6fc, fonte 12px), sem uso após mover o total para baixo da legenda. */
@@ -442,18 +496,6 @@
 
 .public-complaints-map-note strong {
   color: var(--citizen-ink);
-  font-weight: 700;
-}
-
-.dashboard-drafts-shortcut .secondary-action {
-  flex: 0 0 auto;
-  min-height: 38px;
-  padding: 0 12px;
-  border: 1px solid #c9d9e8;
-  border-radius: 7px;
-  color: var(--citizen-blue);
-  background: #fff;
-  font-size: 13px;
   font-weight: 700;
 }
 

@@ -8,6 +8,17 @@ export const statusOptions: ComplaintStatus[] = ['Recebida', 'Em análise', 'Enc
 
 export const priorityLabels = { BAIXA: 'Baixa', MEDIA: 'Média', ALTA: 'Alta' } as const
 
+export const categoryIconFiles: Record<string, string> = {
+  'Buraco ou problema na via': 'buraco-via.svg',
+  'Iluminação pública': 'iluminacao-publica.svg',
+  'Lixo ou descarte irregular': 'lixo-descarte-irregular.svg',
+  'Calçada ou acessibilidade': 'calcada-acessibilidade.svg',
+  'Árvore ou área verde': 'arvore-area-verde.svg',
+  'Alagamento ou drenagem': 'alagamento-drenagem.svg',
+  'Sinalização de trânsito': 'sinalizacao-transito.svg',
+  'Outro problema urbano': 'outro-problema-urbano.svg',
+}
+
 // Converte uma data ISO na chave ano-mês usada pelos filtros.
 export function monthKey(isoDate: string) {
   const date = new Date(isoDate)
@@ -114,7 +125,6 @@ export function mapApiComplaint(complaint: ApiComplaint): AdminComplaint {
     protocol: complaint.protocol,
     title: complaint.title,
     description: complaint.description,
-    neighborhood: '',
     date: new Date(complaint.createdAt).toLocaleDateString('pt-BR'),
     createdAt: complaint.createdAt,
     updatedAt: complaint.updatedAt ?? complaint.createdAt,

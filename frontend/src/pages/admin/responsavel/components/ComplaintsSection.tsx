@@ -1,6 +1,6 @@
 import type { FormEvent } from 'react'
 import type { AdminComplaint, ComplaintStatus, Organization } from '../types'
-import { ALL_PERIODS, monthLabel, priorityLabels, statusOptions } from '../utils'
+import { ALL_PERIODS, categoryIconFiles, monthLabel, priorityLabels, statusOptions } from '../utils'
 import { Info, PriorityBadge, StatusBadge } from './PanelPrimitives'
 
 // ===== RESPONSÁVEL: LISTA E DETALHES DAS DENÚNCIAS =====
@@ -126,7 +126,6 @@ export function ComplaintsSection({
             <div className="rp-protocol-print-field"><strong>Ocorrências</strong><span>{selectedComplaint.categories.join(', ') || selectedComplaint.category || 'Não informado'}</span></div>
             <div className="rp-protocol-print-field"><strong>Descrição</strong><span>{selectedComplaint.description || 'Não informado'}</span></div>
             <div className="rp-protocol-print-field"><strong>Endereço</strong><span>{selectedComplaint.address || 'Não informado'}</span></div>
-            <div className="rp-protocol-print-field"><strong>Bairro</strong><span>{selectedComplaint.neighborhood || 'Não informado'}</span></div>
             <div className="rp-protocol-print-field"><strong>Ponto de referência</strong><span>Não informado</span></div>
           </div>
         </section>
@@ -151,7 +150,7 @@ export function ComplaintsSection({
       <section className="rp-panel rp-table-panel">
         <div className="rp-table-scroll">
           <table className="rp-table">
-            <thead><tr><th>Protocolo</th><th>Descrição</th><th>Bairro</th><th>Data</th><th>Status</th><th>Ação</th></tr></thead>
+            <thead><tr><th>Protocolo</th><th>Descrição</th><th>Endereço</th><th>Data</th><th>Status</th><th>Ação</th></tr></thead>
             <tbody>
               {visibleComplaintGroups.map((group) => {
                 const complaint = group[0]!
@@ -159,14 +158,24 @@ export function ComplaintsSection({
                 return (
                   <tr key={complaint.protocol} className={group.length > 1 ? 'rp-group-row' : undefined}>
                     <td className="rp-protocol" data-label="Protocolo">
-                      <strong>{group.length > 1 ? `${group.length} denúncias agrupadas` : complaint.protocol}</strong>
+                      <div className="rp-protocol-label">
+                        <img
+                          className="rp-protocol-icon"
+                          src={`${import.meta.env.BASE_URL}icons/denuncias/${categoryIconFiles[complaint.category] ?? categoryIconFiles['Outro problema urbano']}`}
+                          alt=""
+                          aria-hidden="true"
+                          width={24}
+                          height={24}
+                        />
+                        <strong>{group.length > 1 ? `${group.length} denúncias agrupadas` : complaint.protocol}</strong>
+                      </div>
                       {group.length > 1 && <details className="rp-group-details">
                         <summary>Ver protocolos</summary>
                         <div>{group.map((item) => <button className="rp-group-protocol" type="button" key={item.protocol} onClick={() => onSelectComplaint(item)}>{item.protocol}</button>)}</div>
                       </details>}
                     </td>
                     <td data-label="Descrição"><strong>{complaint.title}</strong><PriorityBadge priority={complaint.priority} /><small>{complaint.categories.join(', ')}</small>{group.length > 1 && <small className="rp-group-note">Mesma categoria e até 50 m de distância</small>}</td>
-                    <td data-label="Bairro">{complaint.neighborhood || '—'}</td>
+                    <td data-label="Endereço">{complaint.address || '—'}</td>
                     <td data-label="Data">{complaint.date}</td>
                     <td data-label="Status">{statuses.size === 1 ? <StatusBadge status={complaint.status} /> : <span className="rp-status rp-status-mixed">Vários status</span>}</td>
                     <td className="rp-table-action"><button className="rp-text-button" type="button" onClick={() => onSelectComplaint(complaint)}>Ver detalhes <span aria-hidden="true">→</span></button></td>

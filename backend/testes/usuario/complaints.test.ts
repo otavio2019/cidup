@@ -287,7 +287,7 @@ test('usuários não podem consultar, atualizar ou excluir denúncias de outras 
   assert.equal(complaints.get(202)?.descricao, 'Relato privado do cidadão dois')
 })
 
-test('arquivar mantém a denúncia no banco e remove-a da listagem do cidadão', async () => {
+test('arquivar e desarquivar mantêm a denúncia no banco e atualizam as listagens', async () => {
   calls.length = 0
   const response = await callApi('/api/complaints/101/archive', {
     method: 'PATCH',
@@ -303,6 +303,24 @@ test('arquivar mantém a denúncia no banco e remove-a da listagem do cidadão',
   assert.equal(list.status, 200)
   assert.equal((body.complaints as RecordValue[]).some((item) => item.id === 101), false)
   assert.equal(complaints.has(101), true)
+
+  const archivedList = await callApi('/api/complaints?archived=true', { headers: { Cookie: await cookieFor(1) } })
+  const archivedBody = await archivedList.json() as RecordValue
+  const archivedRecords = archivedBody.complaints as RecordValue[]
+  assert.equal(archivedList.status, 200)
+  assert.equal(archivedRecords.some((item) => item.id === 101 && item.arquivada === true), true)
+  assert.equal(archivedRecords.some((item) => item.id === 202), false)
+
+  const restored = await callApi('/api/complaints/101/unarchive', {
+    method: 'PATCH',
+    headers: { Cookie: await cookieFor(1) },
+  })
+  assert.equal(restored.status, 200)
+  assert.equal(complaints.get(101)?.arquivada, false)
+
+  const activeList = await callApi('/api/complaints', { headers: { Cookie: await cookieFor(1) } })
+  const activeBody = await activeList.json() as RecordValue
+  assert.equal((activeBody.complaints as RecordValue[]).some((item) => item.id === 101), true)
 })
 
 test('resposta do responsável altera o estado da denúncia sem apagar o registro', async () => {

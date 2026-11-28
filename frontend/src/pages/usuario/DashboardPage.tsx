@@ -10,6 +10,17 @@ import '../../App.css'
 
 /** Painel do cidadão: indicadores, atalhos e rascunho opcional por IA. */
 
+const complaintStatusPresentation: Record<string, { label: string; className: string }> = {
+  RECEIVED: { label: 'Enviada', className: 'status-received' },
+  IN_ANALYSIS: { label: 'Em análise', className: 'status-analysis' },
+  FORWARDED: { label: 'Em atendimento', className: 'status-service' },
+  IN_SERVICE: { label: 'Em atendimento', className: 'status-service' },
+  RESOLVED: { label: 'Resolvida', className: 'status-solved' },
+  NOT_SERVED: { label: 'Negada', className: 'status-canceled' },
+  CANCELLED: { label: 'Cancelada', className: 'status-canceled' },
+  CANCELED: { label: 'Cancelada', className: 'status-canceled' },
+}
+
 // Lê o primeiro nome salvo no perfil para saudar o cidadão.
 function readStoredCitizenName() {
   try {
@@ -27,6 +38,9 @@ function DashboardPage() {
   const location = useLocation()
   const [complaints, setComplaints] = useState<Complaint[]>([])
   const [complaintMessage, setComplaintMessage] = useState('')
+  const [archivedComplaints, setArchivedComplaints] = useState<Complaint[]>([])
+  const [archivedLoading, setArchivedLoading] = useState(true)
+  const [archivedMessage, setArchivedMessage] = useState('')
   // Antonio - Atividade 9: removido o estado logoutError (original: const [logoutError, setLogoutError] = useState('')), sem uso após tirar "Sair" do menu lateral.
   const [description, setDescription] = useState('')
   const [citizenName, setCitizenName] = useState(readStoredCitizenName)
@@ -53,6 +67,13 @@ function DashboardPage() {
     apiRequest<{ complaints: Complaint[] }>('/api/complaints')
       .then((data) => setComplaints(data.complaints))
       .catch((error: unknown) => setComplaintMessage(error instanceof Error ? error.message : 'Não foi possível carregar as denúncias.'))
+  }, [])
+
+  useEffect(() => {
+    apiRequest<{ complaints: Complaint[] }>('/api/complaints?archived=true')
+      .then(({ complaints: records }) => setArchivedComplaints(records))
+      .catch((error: unknown) => setArchivedMessage(error instanceof Error ? error.message : 'Não foi possível carregar as denúncias arquivadas.'))
+      .finally(() => setArchivedLoading(false))
   }, [])
 
   useEffect(() => {
@@ -191,9 +212,9 @@ function DashboardPage() {
           <div className="summary-grid">
             <article className="summary-card progress-card">
               <span className="summary-icon">●</span>
-              <p>Recebida</p>
+              <p>Enviada</p>
               <strong>{countStatus('RECEIVED')}</strong>
-              <span>Denúncias recebidas</span>
+              <span>Denúncias enviadas</span>
             </article>
 
             <article className="summary-card open-card">
@@ -224,12 +245,49 @@ function DashboardPage() {
               <span>Não seguirão para atendimento</span>
             </article>
           </div>
-          <section className="dashboard-drafts-shortcut" aria-labelledby="rascunhos-title">
-            <div>
-              <p className="complaint-kicker">CONTINUAR DEPOIS</p>
-              <h3 id="rascunhos-title">Rascunhos</h3>
-              <p>Retome uma denúncia que você salvou para terminar depois.</p>
+          <section className="dashboard-archived-section" aria-labelledby="archived-title">
+            <div className="dashboard-archived-heading">
+              <div>
+                <p className="complaint-kicker">HISTÓRICO</p>
+                <h3 id="archived-title">Denúncias arquivadas</h3>
+                <p>Consulte as denúncias que você arquivou e acompanhe o status.</p>
+              </div>
+              <span className="dashboard-archived-count" aria-label={`${archivedComplaints.length} denúncias arquivadas`}>
+                {archivedComplaints.length}
+              </span>
             </div>
+            {archivedLoading ? (
+              <p aria-busy="true">Carregando denúncias arquivadas...</p>
+            ) : archivedMessage ? (
+              <p className="form-message" role="alert">{archivedMessage}</p>
+            ) : archivedComplaints.length === 0 ? (
+              <p className="dashboard-archived-empty">Você ainda não tem denúncias arquivadas.</p>
+            ) : (
+              <div className="dashboard-archived-list">
+                {archivedComplaints.map((complaint) => {
+                  const status = complaintStatusPresentation[complaint.status] ?? {
+                    label: complaint.status,
+                    className: 'status-received',
+                  }
+                  return (
+                    <article className="dashboard-archived-item" key={complaint.id}>
+                      <div className="my-complaint-header">
+                        <span className="complaint-protocol">{complaint.protocol}</span>
+                        <span className={`status ${status.className}`}>{status.label}</span>
+                      </div>
+                      <div className="dashboard-archived-copy">
+                        <h4>{complaint.title || complaint.type.name || 'Denúncia'}</h4>
+                        <p>{complaint.categories.join(', ')}</p>
+                        <small>Arquivada · {new Date(complaint.registeredAt).toLocaleDateString('pt-BR')}</small>
+                      </div>
+                      <Link className="complaint-details-link" to={`/denuncias/${complaint.id}`}>
+                        Ver detalhes <span aria-hidden="true">→</span>
+                      </Link>
+                    </article>
+                  )
+                })}
+              </div>
+            )}
           </section>
 
         </div>

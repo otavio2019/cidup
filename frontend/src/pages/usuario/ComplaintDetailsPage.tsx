@@ -6,7 +6,7 @@ import CitizenHeader from '../../components/usuario/CitizenHeader'
 import '../../App.css'
 
 /** Detalha uma denúncia autorizada e apresenta seu histórico de atendimento. */
-type ComplaintStatus = 'Recebida' | 'Em análise' | 'Em atendimento' | 'Resolvida' | 'Negada' | 'Cancelada'
+type ComplaintStatus = 'Enviada' | 'Em análise' | 'Em atendimento' | 'Resolvida' | 'Negada' | 'Cancelada'
 type RelatedComplaint = {
 	id: number
 	protocol: string
@@ -16,7 +16,7 @@ type RelatedComplaint = {
 }
 
 const relatedStatusLabels: Record<string, string> = {
-	RECEIVED: 'Recebida',
+	RECEIVED: 'Enviada',
 	IN_ANALYSIS: 'Em análise',
 	FORWARDED: 'Encaminhada',
 	IN_SERVICE: 'Em atendimento',
@@ -25,9 +25,9 @@ const relatedStatusLabels: Record<string, string> = {
 }
 
 // ===== STATUS E ETAPAS DO ATENDIMENTO =====
-const statusSteps: ComplaintStatus[] = ['Recebida', 'Em análise', 'Em atendimento', 'Resolvida']
+const statusSteps: ComplaintStatus[] = ['Enviada', 'Em análise', 'Em atendimento', 'Resolvida']
 const statusClasses: Record<ComplaintStatus, string> = {
-	Recebida: 'status-received',
+	Enviada: 'status-received',
 	'Em análise': 'status-analysis',
 	'Em atendimento': 'status-service',
 	Resolvida: 'status-solved',
@@ -35,7 +35,7 @@ const statusClasses: Record<ComplaintStatus, string> = {
 	Cancelada: 'status-canceled',
 }
 const statusLabels: Record<string, ComplaintStatus> = {
-	RECEIVED: 'Recebida',
+	RECEIVED: 'Enviada',
 	IN_ANALYSIS: 'Em análise',
 	FORWARDED: 'Em atendimento',
 	IN_SERVICE: 'Em atendimento',
@@ -113,19 +113,24 @@ function Header() {
 	// ===== STATUS ATUAL E PROGRESSO =====
 	const status = complaint
 		? statusLabels[complaint.status] ?? complaint.status as ComplaintStatus
-		: 'Recebida'
+		: 'Enviada'
 			const currentStep = status === 'Cancelada' || status === 'Negada'
 			? -1
 			: statusSteps.indexOf(status)
 		const hasResponsibleResponse = Boolean(complaint?.history.some((item) => item.responsibleId))
 
-		async function arquivarDenuncia() {
-			if (!complaint || !window.confirm('Arquivar esta denúncia? Ela continuará salva no sistema.')) return
+		async function toggleComplaintArchive() {
+			if (!complaint) return
+			const archived = Boolean(complaint.arquivada)
+			const confirmation = archived
+				? 'Desarquivar esta denúncia? Ela voltará para suas denúncias ativas.'
+				: 'Arquivar esta denúncia? Ela continuará salva no sistema.'
+			if (!window.confirm(confirmation)) return
 			try {
-				await apiRequest(`/api/complaints/${complaint.id}/archive`, { method: 'PATCH' })
+				await apiRequest(`/api/complaints/${complaint.id}/${archived ? 'unarchive' : 'archive'}`, { method: 'PATCH' })
 				navigate('/minhas-denuncias')
 			} catch (requestError) {
-				setError(requestError instanceof Error ? requestError.message : 'Não foi possível arquivar a denúncia.')
+				setError(requestError instanceof Error ? requestError.message : 'Não foi possível atualizar o arquivamento da denúncia.')
 			}
 		}
 
@@ -158,9 +163,9 @@ function Header() {
 										<button className="secondary-action complaint-detail-print" type="button" onClick={() => window.print()}>
 											Imprimir protocolo / Salvar em PDF
 										</button>
-										{!hasResponsibleResponse && (
-											<button className="secondary-action complaint-detail-archive" type="button" onClick={() => void arquivarDenuncia()}>
-												Arquivar denúncia
+										{(complaint.arquivada || !hasResponsibleResponse) && (
+											<button className="secondary-action complaint-detail-archive" type="button" onClick={() => void toggleComplaintArchive()}>
+												{complaint.arquivada ? 'Desarquivar denúncia' : 'Arquivar denúncia'}
 											</button>
 										)}
 									</div>

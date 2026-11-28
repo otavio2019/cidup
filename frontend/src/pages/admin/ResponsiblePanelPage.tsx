@@ -5,7 +5,6 @@ import { apiRequest } from '../../services/api'
 import { ComplaintsSection } from './responsavel/components/ComplaintsSection'
 import { ComplaintTypesSection } from './responsavel/components/ComplaintTypesSection'
 import { DashboardSection } from './responsavel/components/DashboardSection'
-import { PasswordRecoverySection } from './responsavel/components/PasswordRecoverySection'
 import { ReportsSection } from './responsavel/components/ReportsSection'
 import { ResponsiblePanelLayout } from './responsavel/components/ResponsiblePanelLayout'
 import { SettingsSection } from './responsavel/components/SettingsSection'
@@ -14,7 +13,6 @@ import type {
   ApiComplaint,
   ComplaintStatus,
   Organization,
-  PasswordRecoveryRequest,
   ResponsibleProfile,
 } from './responsavel/types'
 import { ALL_PERIODS, groupNearbyComplaints, labelToApiStatus, mapApiComplaint, monthKey } from './responsavel/utils'
@@ -22,13 +20,12 @@ import './ResponsiblePanelPage.css'
 
 // ===== RESPONSÁVEL: CONTROLADOR DO PAINEL =====
 // QUEM USA: rota /responsavel/* em App.tsx.
-// API: denúncias, órgãos, sessão do responsável e solicitações de recuperação de senha.
+// API: denúncias, órgãos e sessão do responsável.
 // COMPONENTES: cada seção visual vive em responsavel/components.
 
 const sectionHeadings: Record<string, string> = {
   dashboard: 'Painel',
   denuncias: 'Denúncias',
-  'recuperacao-senha': 'Recuperação de senha',
   tipos: 'Tipos de ocorrência',
   relatorios: 'Relatórios',
   configuracoes: 'Configurações',
@@ -39,6 +36,13 @@ function ResponsiblePanelPage() {
   const location = useLocation()
   const navigate = useNavigate()
   const section = location.pathname.split('/')[2] || 'dashboard'
+
+  useEffect(() => {
+    if (section === 'recuperacao-senha') {
+      navigate('/responsavel/dashboard', { replace: true })
+    }
+  }, [navigate, section])
+
   const [complaints, setComplaints] = useState<AdminComplaint[]>([])
   const [organizations, setOrganizations] = useState<Organization[]>([])
   const [loading, setLoading] = useState(true)
@@ -46,9 +50,6 @@ function ResponsiblePanelPage() {
   const [logoutError, setLogoutError] = useState('')
   const [isLoggingOut, setIsLoggingOut] = useState(false)
   const [profile, setProfile] = useState<ResponsibleProfile | null>(null)
-  const [recoveryRequests, setRecoveryRequests] = useState<PasswordRecoveryRequest[]>([])
-  const [temporaryPasswords, setTemporaryPasswords] = useState<Record<number, string>>({})
-  const [recoveryMessage, setRecoveryMessage] = useState('')
   const [selectedProtocol, setSelectedProtocol] = useState<string | null>(null)
   const [query, setQuery] = useState('')
   const [statusFilter, setStatusFilter] = useState('Todos')
@@ -146,7 +147,6 @@ function ResponsiblePanelPage() {
         complaint.protocol,
         complaint.title,
         complaint.description,
-        complaint.neighborhood,
         complaint.address,
         complaint.citizen,
         complaint.email,
@@ -205,28 +205,6 @@ function ResponsiblePanelPage() {
     // Antonio - Atividade 2: desliga o estado de salvamento tanto em sucesso quanto em erro.
     } finally {
       setIsSaving(false)
-    }
-  }
-
-  // Define a senha temporária e atualiza as solicitações pendentes.
-  async function setTemporaryPassword(event: FormEvent<HTMLFormElement>, requestId: number) {
-    event.preventDefault()
-    setRecoveryMessage('')
-    try {
-      await apiRequest(`/api/admin/password-recovery-requests/${requestId}/temporary-password`, {
-        method: 'POST',
-        body: JSON.stringify({ temporaryPassword: temporaryPasswords[requestId] ?? '' }),
-      })
-      const refreshed = await apiRequest<{ requests: PasswordRecoveryRequest[] }>('/api/admin/password-recovery-requests')
-      setRecoveryRequests(refreshed.requests)
-      setTemporaryPasswords((current) => {
-        const next = { ...current }
-        delete next[requestId]
-        return next
-      })
-      setRecoveryMessage('Senha temporária definida. Entregue-a ao cidadão por um canal confiável.')
-    } catch (error) {
-      setRecoveryMessage(error instanceof Error ? error.message : 'Não foi possível definir a senha temporária.')
     }
   }
 
@@ -307,17 +285,7 @@ function ResponsiblePanelPage() {
         onExport={exportReport}
       />
     )
-    : section === 'recuperacao-senha'
-      ? (
-        <PasswordRecoverySection
-          requests={recoveryRequests}
-          temporaryPasswords={temporaryPasswords}
-          message={recoveryMessage}
-          onPasswordChange={(requestId, password) => setTemporaryPasswords((current) => ({ ...current, [requestId]: password }))}
-          onSubmit={setTemporaryPassword}
-        />
-      )
-      : section === 'tipos'
+    : section === 'tipos'
         ? <ComplaintTypesSection categories={categories} />
         : section === 'relatorios'
           ? <ReportsSection complaints={periodComplaints} categories={categories} period={period} periodOptions={periodOptions} onPeriodChange={setPeriod} onExport={exportReport} />

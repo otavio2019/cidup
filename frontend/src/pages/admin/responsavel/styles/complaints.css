@@ -78,6 +78,19 @@
     font-weight: 750;
   }
 
+  .rp-protocol-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .rp-protocol-icon {
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
+    object-fit: contain;
+  }
+
   .rp-group-row {
     background: #f7fbfe;
   }

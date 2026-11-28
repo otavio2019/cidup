@@ -1,43 +1,56 @@
 /* Regras responsivas e ajustes para telas menores. */
-  /* Ajustes do painel para tablets e telas menores. */
-  @media (max-width: 1000px) {
-    .rp-content {
-      padding-right: 22px;
-      padding-left: 22px;
-    }
-
-    .rp-metric-grid,
-    .rp-report-metrics {
-      gap: 11px;
-    }
-
-    .rp-dashboard-grid,
-    .rp-report-grid {
-      grid-template-columns: minmax(0, 1.3fr) minmax(220px, .8fr);
-      gap: 14px;
-    }
-
-    .rp-detail-grid {
-      grid-template-columns: minmax(0, 1fr) 250px;
-      gap: 14px;
-    }
-
-    .rp-type-row {
-      grid-template-columns: 40px minmax(120px, 1fr) 100px 44px 44px;
-      gap: 10px;
-    }
-  }
-
   @media (max-width: 760px) {
     .rp-shell {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto auto;
+      align-content: start;
+    }
+
+    .rp-shell.is-collapsed {
       grid-template-columns: minmax(0, 1fr);
     }
 
     .rp-sidebar {
       position: relative;
+      align-self: start;
+      justify-self: stretch;
       height: auto;
       min-height: auto;
       padding: 13px 14px 10px;
+    }
+
+    .rp-sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .rp-mobile-menu-toggle {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      place-items: center;
+      border: 1px solid rgb(255 255 255 / 24%);
+      border-radius: 9px;
+      color: #ffffff;
+      background: #1b4a6b;
+      cursor: pointer;
+    }
+
+    .rp-mobile-menu-toggle svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .rp-mobile-menu-toggle:focus-visible {
+      outline: 2px solid #78c3ef;
+      outline-offset: 2px;
+    }
+
+    .rp-sidebar-toggle {
+      display: none;
     }
 
     .rp-brand {
@@ -45,31 +58,72 @@
     }
 
     .rp-navigation {
-      display: flex;
-      overflow-x: auto;
-      gap: 5px;
+      display: none;
+      gap: 12px;
       margin-top: 12px;
-      padding-bottom: 1px;
-      scrollbar-width: thin;
+      padding-top: 12px;
+      border-top: 1px solid #31516a;
+    }
+
+    .rp-navigation.is-mobile-open {
+      display: grid;
+    }
+
+    .rp-nav-group-label {
+      display: block;
     }
 
     .rp-nav-link {
-      min-height: 34px;
-      flex: 0 0 auto;
+      width: 100%;
+      min-height: 42px;
       padding: 0 12px;
-      white-space: nowrap;
     }
 
     .rp-logout-button {
-      width: auto;
+      margin-top: 4px;
     }
 
     .rp-sidebar-footer {
       display: none;
     }
 
+    .rp-shell.is-collapsed .rp-sidebar {
+      align-items: stretch;
+      padding: 13px 14px 10px;
+    }
+
+    .rp-shell.is-collapsed .rp-brand {
+      width: auto;
+      justify-content: flex-start;
+      padding: 0 5px;
+    }
+
+    .rp-shell.is-collapsed .rp-brand > span {
+      display: block;
+    }
+
+    .rp-shell.is-collapsed .rp-navigation,
+    .rp-shell.is-collapsed .rp-nav-group {
+      width: 100%;
+    }
+
+    .rp-shell.is-collapsed .rp-nav-label,
+    .rp-shell.is-collapsed .rp-nav-group-label {
+      display: block;
+    }
+
+    .rp-shell.is-collapsed .rp-nav-link {
+      width: auto;
+      justify-content: flex-start;
+      padding: 0 12px;
+    }
+
+    .rp-shell.is-collapsed .rp-navigation:not(.is-mobile-open) {
+      display: none;
+    }
+
     .rp-topbar {
-      height: 50px;
+      height: 64px;
       padding: 0 17px;
     }
 
@@ -201,7 +255,7 @@
     }
 
     .rp-detail-heading .rp-status {
-      align-self: flex-start;
+      align-self: flex-end;
     }
 
     .rp-metric {
@@ -235,9 +289,10 @@
       grid-template-columns: 34px minmax(0, 1fr) 39px;
     }
 
-    .rp-type-number {
+    .rp-type-icon {
       width: 34px;
       height: 34px;
+      padding: 6px;
     }
 
     .rp-type-copy strong {

@@ -1,4 +1,5 @@
 import type { Prisma } from '@prisma/client'
+import type { RequestHandler } from 'express'
 import { readAuthUserId } from '../../auth.js'
 import { notifySafely, sendComplaintReceivedEmail, sendComplaintStatusEmail } from '../../email.js'
 import { isResponsibleRequest } from '../../intermediarios/authenticate.js'
@@ -72,9 +73,10 @@ export function registerComplaintRoutes({ app, database, authenticate }: RouteCo
       return
     }
     const responsibleUser = isResponsibleRequest(request)
+    const archivedOnly = request.query.archived === 'true'
     try {
       const denuncias = await database.denuncia.findMany({
-        where: responsibleUser ? {} : { id_usuario, arquivada: false },
+        where: responsibleUser ? {} : { id_usuario, arquivada: archivedOnly },
         include: {
           orgao: { select: { id_orgao: true, nome: true } },
           orgaos_extras: { select: { id_orgao: true, nome: true } },
@@ -475,10 +477,9 @@ export function registerComplaintRoutes({ app, database, authenticate }: RouteCo
     }
   })
 
-  // Arquiva uma denúncia sem apagar o registro nem o histórico do banco.
-  // QUEM USA: DashboardPage.tsx (arquivar). MIDDLEWARE: authenticate.
-  // PRISMA: denuncia (findFirst, update).
-  app.patch(['/api/complaints/:id/archive', '/api/denuncias/:id/arquivar'], authenticate, async (request, response) => {
+  // Arquiva ou desarquiva uma denúncia sem apagar o registro nem o histórico do banco.
+  // MIDDLEWARE: authenticate. PRISMA: denuncia (findFirst, update).
+  const setArchivedStatus = (archived: boolean): RequestHandler => async (request, response) => {
     const id_usuario = readAuthUserId(request)
     const id_denuncia = readPositiveInt(request.params.id)
     if (!id_usuario) {
@@ -503,11 +504,16 @@ export function registerComplaintRoutes({ app, database, authenticate }: RouteCo
       }
       const denuncia = await database.denuncia.update({
         where: { id_denuncia },
-        data: { arquivada: true },
+        data: { arquivada: archived },
       })
       response.json({ denuncia: complaintResponse(denuncia) })
     } catch (error) {
-      handlePrismaError(error, response, 'archive-complaint')
+      handlePrismaError(error, response, archived ? 'archive-complaint' : 'unarchive-complaint')
     }
-  })
+  }
+
+  // QUEM USA: ComplaintDetailsPage.tsx. Arquiva/desarquiva a própria denúncia.
+  // PRISMA: denuncia (findFirst, update).
+  app.patch(['/api/complaints/:id/archive', '/api/denuncias/:id/arquivar'], authenticate, setArchivedStatus(true))
+  app.patch(['/api/complaints/:id/unarchive', '/api/denuncias/:id/desarquivar'], authenticate, setArchivedStatus(false))
 }

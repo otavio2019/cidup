@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { NavLink } from 'react-router-dom'
 import { NotificationBell } from './NotificationBell'
@@ -8,7 +9,6 @@ import { NotificationBell } from './NotificationBell'
 const navigation = [
   { path: '/responsavel/dashboard', label: 'Painel' },
   { path: '/responsavel/denuncias', label: 'Denúncias' },
-  { path: '/responsavel/recuperacao-senha', label: 'Recuperação de senha' },
   { path: '/responsavel/tipos', label: 'Tipos de ocorrência' },
   { path: '/responsavel/relatorios', label: 'Relatórios' },
   { path: '/responsavel/configuracoes', label: 'Configurações' },
@@ -43,17 +43,36 @@ export function ResponsiblePanelLayout({
   return (
     <div className="rp-shell">
       <aside className="rp-sidebar">
-        <NavLink className="rp-brand" to="/responsavel/dashboard">
-          <img className="rp-brand-logo" src={`${import.meta.env.BASE_URL}cidup-logo.png`} alt="CidUp" />
-          <span><small>Painel do responsável</small></span>
-        </NavLink>
-        <nav className="rp-navigation" aria-label="Navegação do responsável">
+        <div className="rp-sidebar-header">
+          <NavLink className="rp-brand" to="/responsavel/dashboard">
+            <img className="rp-brand-logo" src={`${import.meta.env.BASE_URL}cidup-logo.png`} alt="CidUp" />
+            <span><small>Painel do responsável</small></span>
+          </NavLink>
+          <button
+            className="rp-mobile-menu-toggle"
+            type="button"
+            aria-label={isMobileMenuOpen ? 'Fechar menu' : 'Abrir menu'}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="responsible-navigation"
+            onClick={() => setIsMobileMenuOpen((open) => !open)}
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+              {isMobileMenuOpen
+                ? <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                : <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />}
+            </svg>
+          </button>
+        </div>
+        <nav id="responsible-navigation" className={`rp-navigation${isMobileMenuOpen ? ' is-mobile-open' : ''}`} aria-label="Navegação do responsável">
           {navigation.map((item) => (
             <NavLink
               key={item.path}
               to={item.path}
               className={({ isActive }) => `rp-nav-link${isActive && (item.path.endsWith('/' + section) || section === '' && item.path.endsWith('dashboard')) ? ' is-active' : ''}`}
-              onClick={onNavigate}
+              onClick={() => {
+                onNavigate()
+                setIsMobileMenuOpen(false)
+              }}
             >
               {item.label}
             </NavLink>

@@ -8,7 +8,7 @@ import '../../App.css'
 // ===== APRESENTAÇÃO DOS STATUS =====
 // Mapeia o rótulo em pt-BR para a classe CSS da etiqueta (App.css).
 const statusClasses: Record<string, string> = {
-	'Recebida': 'status-received',
+	'Enviada': 'status-received',
 	'Em análise': 'status-analysis',
 	'Em atendimento': 'status-service',
 	'Resolvida': 'status-solved',
@@ -18,7 +18,7 @@ const statusClasses: Record<string, string> = {
 
 // Mapeia o status da API (enum do backend) para o rótulo em pt-BR.
 const statusLabels: Record<string, string> = {
-	RECEIVED: 'Recebida',
+	RECEIVED: 'Enviada',
 	IN_ANALYSIS: 'Em análise',
 	FORWARDED: 'Em atendimento',
 	IN_SERVICE: 'Em atendimento',
