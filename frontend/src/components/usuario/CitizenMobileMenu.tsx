@@ -1,8 +1,24 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { NotificationBell } from '../../pages/admin/responsavel/components/NotificationBell'
+import { apiRequest } from '../../services/api'
 import { logoutCitizen } from '../../services/citizenSession'
 import CitizenPushButton from './CitizenPushButton'
+
+type CompactProfile = {
+  name?: string
+  photo?: string | null
+}
+
+function readCompactProfile(): CompactProfile {
+  try {
+    const stored = localStorage.getItem('cidup-profile')
+    const parsed = stored ? JSON.parse(stored) : null
+    return parsed && typeof parsed === 'object' ? parsed as CompactProfile : {}
+  } catch {
+    return {}
+  }
+}
 
 // Antonio - Atividade 10: menu ☰ do cabeçalho do cidadão no celular (até 980px). Reúne, nesta ordem, Meu perfil, Notificações (mesmo NotificationBell + "Ativar avisos"), Central de ajuda e Sair, que antes ficavam soltos no cabeçalho.
 function CitizenMobileMenu() {
@@ -10,11 +26,22 @@ function CitizenMobileMenu() {
   const [unreadCount, setUnreadCount] = useState(0)
   const [logoutError, setLogoutError] = useState('')
   const [isLoggingOut, setIsLoggingOut] = useState(false)
+  const [profile, setProfile] = useState<CompactProfile>(() => readCompactProfile())
   const menuRef = useRef<HTMLDivElement>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
   const panelId = useId()
   const location = useLocation()
   const navigate = useNavigate()
+
+  useEffect(() => {
+    apiRequest<{ user: CompactProfile }>('/api/auth/session')
+      .then(({ user }) => {
+        const next = { ...readCompactProfile(), ...user }
+        setProfile(next)
+        localStorage.setItem('cidup-profile', JSON.stringify(next))
+      })
+      .catch(() => undefined)
+  }, [])
 
   // Antonio - Atividade 10: fecha o menu ao mudar de tela (rota ou âncora).
   const routeKey = `${location.pathname}${location.hash}`
@@ -85,7 +112,11 @@ function CitizenMobileMenu() {
       {/* Antonio - Atividade 10: o painel fica sempre montado (só escondido via CSS) para as notificações continuarem atualizando e o aviso flutuante aparecer com o menu fechado. */}
       <div id={panelId} className={`citizen-menu-panel${isOpen ? ' is-open' : ''}`}>
         <Link className="citizen-menu-item" to="/perfil" onClick={closeMenu}>
-          <span className="citizen-menu-icon" aria-hidden="true">●</span>
+          <span className="citizen-menu-icon citizen-menu-profile-icon" aria-hidden="true">
+            {profile.photo
+              ? <img src={profile.photo} alt="" />
+              : <span>{(profile.name ?? 'C').slice(0, 1).toUpperCase()}</span>}
+          </span>
           Meu perfil
         </Link>
 

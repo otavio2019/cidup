@@ -1,14 +1,15 @@
-import { useSyncExternalStore } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import { Link } from 'react-router-dom'
 import { NotificationBell } from '../../pages/admin/responsavel/components/NotificationBell'
+import { apiRequest } from '../../services/api'
 import CitizenPushButton from './CitizenPushButton'
 // Antonio - Atividade 10: menu ☰ usado no lugar de "Ativar avisos", sino e "Meu perfil" até 980px.
 import CitizenMobileMenu from './CitizenMobileMenu'
 
 type CitizenSection = 'home' | 'create' | 'complaints' | 'map' | 'profile'
 
-// Antonio - Atividade 10: detecta telas de até 980px para renderizar só um dos dois blocos (desktop ou menu ☰) e não montar o sino de notificações duas vezes (o que duplicaria as consultas e os avisos). Sem matchMedia (ex.: testes), assume desktop.
-const COMPACT_HEADER_QUERY = '(max-width: 980px)'
+// Em celulares até 680px, usa o menu compacto; tablets mantêm a navegação e os controles de desktop.
+const COMPACT_HEADER_QUERY = '(max-width: 680px)'
 
 function subscribeCompactHeader(onChange: () => void) {
   if (typeof window.matchMedia !== 'function') return () => undefined
@@ -23,8 +24,27 @@ function getCompactHeader() {
 
 // Renderiza a navegação principal do cidadão e destaca a seção em que ele está.
 function CitizenHeader({ active }: { active: CitizenSection }) {
-  // Antonio - Atividade 10: true até 980px (celular/tablet), false no desktop.
+  // Ativa o menu compacto somente em celulares.
   const isCompact = useSyncExternalStore(subscribeCompactHeader, getCompactHeader, () => false)
+  const [profile, setProfile] = useState<{ name?: string; photo?: string | null }>(() => {
+    try {
+      const stored = localStorage.getItem('cidup-profile')
+      const parsed = stored ? JSON.parse(stored) : null
+      return parsed && typeof parsed === 'object' ? parsed : {}
+    } catch {
+      return {}
+    }
+  })
+
+  useEffect(() => {
+    apiRequest<{ user: { name?: string; photo?: string | null } }>('/api/auth/session')
+      .then(({ user }) => {
+        const next = { ...profile, ...user }
+        setProfile(next)
+        localStorage.setItem('cidup-profile', JSON.stringify(next))
+      })
+      .catch(() => undefined)
+  }, [])
 
   return (
     <header className="dashboard-header citizen-header">
@@ -48,9 +68,15 @@ function CitizenHeader({ active }: { active: CitizenSection }) {
         <div className="citizen-header-actions">
           <CitizenPushButton />
           <NotificationBell />
-          <Link className={`profile-button${active === 'profile' ? ' is-current' : ''}`} to="/perfil">
-            <span className="profile-icon" aria-hidden="true">●</span>
-            Meu perfil
+          <Link
+            className="citizen-navbar-profile-link"
+            to="/perfil"
+            aria-label="Abrir meu perfil"
+            title="Meu perfil"
+          >
+            {profile.photo
+              ? <img className="citizen-navbar-profile-photo" src={profile.photo} alt="" />
+              : <span className="profile-icon citizen-navbar-profile-placeholder" aria-hidden="true">{(profile.name ?? 'C').slice(0, 1).toUpperCase()}</span>}
           </Link>
         </div>
       )}

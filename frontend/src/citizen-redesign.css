@@ -49,7 +49,7 @@
   display: inline-flex;
   min-width: 205px;
   align-items: center;
-  gap: 8px;
+  gap: 16px;
   color: var(--citizen-ink);
 }
 
@@ -184,6 +184,44 @@
 
 .citizen-header .profile-icon {
   color: #4cb760;
+}
+
+.citizen-navbar-profile-photo,
+.citizen-navbar-profile-placeholder {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  margin-right: 8px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.citizen-navbar-profile-placeholder.profile-icon {
+  display: grid;
+  place-items: center;
+  color: #1565c0;
+  background: #eaf4fb;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.citizen-navbar-profile-link {
+  display: block;
+  width: 56px;
+  height: 56px;
+  border: 3px solid #155e9a;
+  border-image: none;
+  border-radius: 50%;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.citizen-navbar-profile-link .citizen-navbar-profile-photo,
+.citizen-navbar-profile-link .citizen-navbar-profile-placeholder {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: 50%;
 }
 
 .dashboard-content {
@@ -783,7 +821,7 @@
 }
 
 /* Antonio - Atividade 6 (ajuste): no desktop (acima de 680px) o card vira grid de 2 colunas para o cabeçalho ocupar a largura total e a etiqueta ficar na borda direita, acima de "Ver detalhes →". Substitui a regra anterior da Atividade 6 ".my-complaint-main { flex: 1 1 auto; }". O celular continua com o layout em coluna. */
-@media (min-width: 681px) {
+@media (min-width: 981px) {
   /* Antonio - Atividade 6 (ajuste): card em grid, texto à esquerda e "Ver detalhes →" à direita (original: display flex, gap 28px, align-items center). */
   .my-complaint-item {
     display: grid;
@@ -2099,26 +2137,81 @@
   }
 }
 
-/* Antonio - Atividade 8: no desktop (acima de 980px) todos os itens do cabeçalho (logo, menu e botões da direita) ficam na mesma linha central vertical. Celular e tablet não mudam. */
-@media (min-width: 981px) {
-  /* Antonio - Atividade 8: centralização vertical explícita do cabeçalho (vale também para o grid acima de 1180px). */
+@media (min-width: 681px) and (max-width: 980px) {
+  .citizen-header {
+    gap: 12px;
+    padding-inline: 16px;
+  }
+
+  .citizen-header .dashboard-brand {
+    min-width: 92px;
+    flex: 0 0 92px;
+  }
+
+  .citizen-brand-copy {
+    display: none;
+  }
+
+  .citizen-brand-logo {
+    width: 92px;
+    height: 36px;
+    flex-basis: 92px;
+  }
+
+  .citizen-header .dashboard-nav {
+    gap: 8px;
+    justify-content: space-between;
+  }
+
+  .citizen-header-actions {
+    gap: 8px;
+  }
+
+  .dashboard-content {
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 0.75fr);
+    gap: 20px;
+    padding: 32px 22px 24px;
+  }
+
+  .dashboard-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-top: 0;
+  }
+
+  .summary-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+@media (min-width: 681px) and (max-width: 820px) {
+  .citizen-push-button {
+    padding: 7px;
+  }
+
+  .citizen-push-button span {
+    display: none;
+  }
+}
+
+/* No tablet e desktop, os itens do cabeçalho ficam centralizados na mesma linha. */
+@media (min-width: 681px) {
   .citizen-header {
     align-items: center;
   }
 
-  /* Antonio - Atividade 8: menu centralizado na linha do cabeçalho. */
   .citizen-header .dashboard-nav {
     align-items: center;
     align-self: center;
   }
 
-  /* Antonio - Atividade 8: padding simétrico nos links do menu (original: padding 40px 0 10px, que empurrava o texto ~15px para baixo); a borda superior transparente de 2px equilibra o sublinhado de 2px do item ativo, que continua aparecendo sem deslocar o texto. */
   .citizen-header .dashboard-nav a {
     padding: 10px 0;
     border-top: 2px solid transparent;
   }
 
-  /* Antonio - Atividade 8: remove o deslocamento do texto "Cidades melhores começam com você" em relação à logo (original: margin-top 4px). */
   .citizen-brand-copy small {
     margin-top: 0;
   }
@@ -2137,19 +2230,64 @@
   }
 }
 
-/* Antonio - Atividade 10: menu ☰ do cabeçalho do cidadão até 980px (o componente só é renderizado nessa faixa). Até 680px o cabeçalho fica só com a logo e o ☰; de 681 a 980px o menu de páginas continua no cabeçalho. Acima de 980px nada muda. */
-@media (max-width: 980px) {
+/* O menu compacto é reservado para celulares; tablets usam o cabeçalho completo. */
+@media (max-width: 680px) {
   /* Antonio - Atividade 10: referência de posição e camada para o painel suspenso abrir logo abaixo do cabeçalho, acima do conteúdo e da barra inferior (original: sem position/z-index). */
   .citizen-header {
     position: relative;
     z-index: 30;
+    align-items: center;
+    min-height: 68px;
+    gap: 10px;
+    padding: 10px 16px;
+  }
+
+  .citizen-header .dashboard-nav {
+    display: none;
+  }
+
+  .citizen-brand-copy {
+    display: none;
+  }
+
+  .citizen-brand-logo {
+    width: 92px;
+    height: 36px;
+    flex-basis: 92px;
   }
 
   /* Antonio - Atividade 10: ☰ sempre encostado à direita, no lugar de "Ativar avisos", sino e "Meu perfil". */
   .citizen-menu {
     display: flex;
     flex: 0 0 auto;
+    align-items: center;
     margin-left: auto;
+  }
+
+  .citizen-menu-profile-icon {
+    width: 38px;
+    height: 38px;
+    flex-basis: 38px;
+    overflow: hidden;
+    border: 2px solid #155e9a;
+    border-radius: 50%;
+    background: #eaf4fb;
+  }
+
+  .citizen-menu-profile-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .citizen-menu-profile-icon > span {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    place-items: center;
+    color: var(--citizen-blue);
+    font-size: 14px;
+    font-weight: 800;
   }
 
   /* Antonio - Atividade 10: botão ☰ / ✕ com área de toque de 44px e o mesmo visual do antigo botão "Meu perfil" (fundo #f5f7fa, borda var(--citizen-line), raio 10px). */
@@ -2242,6 +2380,12 @@
     cursor: pointer;
   }
 
+  a.citizen-menu-item[href$="/perfil"] {
+    min-height: 54px;
+    align-items: center;
+    padding-block: 8px;
+  }
+
   a.citizen-menu-item:hover,
   a.citizen-menu-item:focus-visible,
   button.citizen-menu-item:hover:not(:disabled),
@@ -2264,6 +2408,12 @@
     place-items: center;
     color: var(--citizen-blue);
     font-size: 16px;
+  }
+
+  .citizen-menu-item .citizen-menu-profile-icon {
+    width: 38px;
+    height: 38px;
+    flex-basis: 38px;
   }
 
   .citizen-menu-icon svg {

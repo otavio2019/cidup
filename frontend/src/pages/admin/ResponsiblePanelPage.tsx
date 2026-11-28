@@ -298,6 +298,7 @@ function ResponsiblePanelPage() {
       section={section}
       heading={heading}
       profileName={profile?.name ?? ''}
+      profileEmail={profile?.email ?? ''}
       organizationName={profile?.orgao?.nome ?? ''}
       isLoggingOut={isLoggingOut}
       logoutError={logoutError}
