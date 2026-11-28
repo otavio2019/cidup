@@ -7,6 +7,7 @@ export const ALL_PERIODS = 'all'
 export const statusOptions: ComplaintStatus[] = ['Recebida', 'Em análise', 'Encaminhada', 'Em atendimento', 'Resolvida', 'Negada']
 
 export const priorityLabels = { BAIXA: 'Baixa', MEDIA: 'Média', ALTA: 'Alta' } as const
+export const chartPalette = ['#2459a6', '#0f766e', '#946200', '#7253a6', '#187044', '#b42332'] as const
 
 export const categoryIconFiles: Record<string, string> = {
   'Buraco ou problema na via': 'buraco-via.svg',

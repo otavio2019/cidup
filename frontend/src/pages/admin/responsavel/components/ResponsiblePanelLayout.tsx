@@ -192,14 +192,14 @@ export function ResponsiblePanelLayout({
           <h2>{heading}</h2>
           <div className="rp-topbar-actions">
             <NotificationBell />
-            <div className="rp-profile-button">
+            <NavLink className="rp-profile-button" to="/responsavel/configuracoes" aria-label="Editar perfil do responsável" title="Editar perfil">
               <span className="rp-profile-avatar">{initials}</span>
               <span className="rp-profile-copy">
                 <strong>{profileName || 'Responsável'}</strong>
                 <small>{organizationName || 'Setor não informado'}</small>
               </span>
               {profileEmail && <span className="rp-profile-email">{profileEmail}</span>}
-            </div>
+            </NavLink>
           </div>
         </header>
         <main className="rp-content">

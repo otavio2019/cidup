@@ -2,8 +2,6 @@ import { useEffect, useState, useSyncExternalStore } from 'react'
 import { Link } from 'react-router-dom'
 import { NotificationBell } from '../../pages/admin/responsavel/components/NotificationBell'
 import { apiRequest } from '../../services/api'
-import CitizenPushButton from './CitizenPushButton'
-// Antonio - Atividade 10: menu ☰ usado no lugar de "Ativar avisos", sino e "Meu perfil" até 980px.
 import CitizenMobileMenu from './CitizenMobileMenu'
 
 type CitizenSection = 'home' | 'create' | 'complaints' | 'map' | 'profile'
@@ -63,10 +61,8 @@ function CitizenHeader({ active }: { active: CitizenSection }) {
         <Link className={active === 'map' ? 'active' : undefined} to="/mapa">Mapa</Link>
       </nav>
 
-      {/* Antonio - Atividade 10: até 980px mostra o menu ☰; acima disso, o bloco original ("Ativar avisos", sino e "Meu perfil") sem nenhuma mudança. */}
       {isCompact ? <CitizenMobileMenu /> : (
         <div className="citizen-header-actions">
-          <CitizenPushButton />
           <NotificationBell />
           <Link
             className="citizen-navbar-profile-link"

@@ -67,6 +67,7 @@ export type ApiComplaint = {
 export type Organization = { id_orgao: number; nome: string; descricao: string }
 
 export type ResponsibleProfile = {
+  id?: number
   name: string
   email: string
   phone: string

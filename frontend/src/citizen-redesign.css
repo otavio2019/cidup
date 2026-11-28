@@ -127,61 +127,6 @@
   gap: 14px;
 }
 
-.citizen-push-action {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.citizen-push-button {
-  display: inline-flex;
-  min-height: 32px;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 10px;
-  border: 1px solid #c9d9e8;
-  border-radius: var(--radius-sm);
-  color: var(--citizen-blue);
-  background: #f7fbff;
-  font: inherit;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.citizen-push-button:hover:not(:disabled),
-.citizen-push-button:focus-visible {
-  border-color: var(--citizen-blue);
-  background: #eef6fc;
-  outline: 2px solid #8cbce1;
-  outline-offset: 2px;
-}
-
-.citizen-push-button:disabled {
-  cursor: default;
-  opacity: 0.7;
-}
-
-.citizen-push-button svg {
-  width: 16px;
-  height: 16px;
-}
-
-.citizen-push-message {
-  position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
-  z-index: 12;
-  width: max-content;
-  max-width: 250px;
-  padding: 8px 10px;
-  border: 1px solid #b9d8c0;
-  border-radius: var(--radius-sm);
-  color: #245b2d;
-  background: #f3fbf4;
-  font-size: 12px;
-}
-
 .citizen-header .profile-icon {
   color: #4cb760;
 }
@@ -1988,6 +1933,181 @@
     width: min(var(--citizen-container-width), calc(100% - 2 * var(--citizen-container-padding)));
     margin-inline: auto;
   }
+
+  .dashboard-content {
+    grid-template-columns: minmax(0, 1.8fr) minmax(270px, .82fr);
+    gap: 24px;
+    padding-block: 26px 28px;
+  }
+
+  .dashboard-main {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .welcome-section {
+    order: 0;
+    margin-bottom: 14px;
+  }
+
+  .welcome-section h2 {
+    font-size: clamp(30px, 2.5vw, 36px);
+  }
+
+  .welcome-section p {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .report-card {
+    order: 1;
+    min-height: 82px;
+    padding: 14px 18px;
+  }
+
+  .report-icon {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+    font-size: 25px;
+  }
+
+  .report-card h3 {
+    font-size: 18px;
+  }
+
+  .report-card p {
+    font-size: 13px;
+  }
+
+  .summary-grid {
+    order: 2;
+    gap: 10px;
+    margin: 14px 0;
+  }
+
+  .summary-card {
+    min-height: 132px;
+    padding: 13px;
+  }
+
+  .summary-icon {
+    width: 28px;
+    height: 28px;
+    margin-bottom: 5px;
+    font-size: 15px;
+  }
+
+  .summary-card p {
+    min-height: 0;
+    margin: 0 0 3px;
+    font-size: 13px;
+  }
+
+  .summary-card strong {
+    font-size: 27px;
+    line-height: 1.1;
+  }
+
+  .summary-card > span:last-child {
+    margin-top: 3px;
+    font-size: 11px;
+    line-height: 1.2;
+  }
+
+  .ai-report-section {
+    order: 3;
+    margin: 0 0 14px;
+    padding: 16px;
+  }
+
+  .ai-report-section h3 {
+    font-size: 17px;
+  }
+
+  .ai-description {
+    margin-bottom: 10px;
+    font-size: 13px;
+  }
+
+  .ai-textarea {
+    min-height: 72px;
+  }
+
+  .dashboard-main > .form-message {
+    order: 2;
+    margin: 8px 0 0;
+  }
+
+  .dashboard-archived-section {
+    order: 4;
+    width: min(var(--citizen-container-width), calc(100vw - 2 * var(--citizen-container-padding)));
+    margin: 0;
+    padding: 16px;
+  }
+
+  .dashboard-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 0;
+  }
+
+  .city-card {
+    padding: 16px;
+  }
+
+  .city-card h3 {
+    font-size: 19px;
+  }
+
+  .city-card p {
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .sidebar-menu a {
+    padding: 12px;
+  }
+
+  .dashboard-utility-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  .dashboard-utility-card {
+    padding: 16px;
+  }
+
+  .dashboard-utility-card#ajuda {
+    padding-bottom: 28px;
+  }
+
+  .dashboard-utility-card h2 {
+    font-size: 19px;
+  }
+
+  .help-list details {
+    padding: 10px 12px;
+  }
+
+  .help-list summary {
+    font-size: 13px;
+  }
+
+  .help-list details p {
+    font-size: 12px;
+  }
+}
+
+@media (min-width: 981px) and (max-width: 1179px) {
+  .summary-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .citizen-header .dashboard-brand {
@@ -2186,15 +2306,6 @@
   }
 }
 
-@media (min-width: 681px) and (max-width: 820px) {
-  .citizen-push-button {
-    padding: 7px;
-  }
-
-  .citizen-push-button span {
-    display: none;
-  }
-}
 
 /* No tablet e desktop, os itens do cabeçalho ficam centralizados na mesma linha. */
 @media (min-width: 681px) {
@@ -2256,7 +2367,7 @@
     flex-basis: 92px;
   }
 
-  /* Antonio - Atividade 10: ☰ sempre encostado à direita, no lugar de "Ativar avisos", sino e "Meu perfil". */
+  /* Antonio - Atividade 10: ☰ sempre encostado à direita, no lugar do sino e do perfil no cabeçalho compacto. */
   .citizen-menu {
     display: flex;
     flex: 0 0 auto;
@@ -2446,25 +2557,6 @@
     font-weight: 700;
   }
 
-  /* Antonio - Atividade 10: "Ativar avisos" alinhado ao texto dos itens, com 44px de altura e mensagem de retorno no fluxo (original: mensagem absoluta abaixo do botão). */
-  .citizen-menu .citizen-push-action {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 0 16px 8px 52px;
-  }
-
-  .citizen-menu .citizen-push-button {
-    min-height: 44px;
-    padding: 0 14px;
-    font-size: 13px;
-  }
-
-  .citizen-menu .citizen-push-message {
-    position: static;
-    width: auto;
-    max-width: none;
-    margin-top: 6px;
-  }
 
   /* Antonio - Atividade 10: lista do sino exibida dentro do menu, sem caixa flutuante (original: position absolute, top 42px, largura min(360px, calc(100vw - 32px)), sombra). */
   .citizen-menu .rp-notification-panel-inline {

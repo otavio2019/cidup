@@ -1,5 +1,5 @@
 import type { Prisma } from '@prisma/client'
-import { readAuthUserId } from '../../auth.js'
+import { readAuthPrincipalType, readAuthUserId } from '../../auth.js'
 import { hashPassword } from '../../utilitarios/auth/passwords.js'
 import { handlePrismaError } from '../../utilitarios/database/prismaErrors.js'
 import { digits, isRecord, isValidCep, isValidCpf, isValidImageData, readPositiveInt } from '../../utilitarios/validation.js'
@@ -8,6 +8,75 @@ import type { RouteContext } from '../context.js'
 // ===== USUÁRIO: PERFIL E GERENCIAMENTO DA PRÓPRIA CONTA =====
 // Tela ligada: frontend/src/pages/usuario/ProfilePage.tsx.
 export function registerProfileRoutes({ app, database, authenticate }: RouteContext) {
+  // Atualiza os dados editáveis da conta responsável autenticada.
+  app.patch(['/api/responsibles/:id', '/api/responsaveis/:id'], authenticate, async (request, response) => {
+    const authenticatedResponsibleId = readAuthUserId(request)
+    const requestedResponsibleId = readPositiveInt(request.params.id)
+    const body = isRecord(request.body) ? request.body : {}
+    if (readAuthPrincipalType(request) !== 'RESPONSIBLE' || !authenticatedResponsibleId) {
+      response.status(401).json({ error: 'Ação disponível somente para responsáveis.' })
+      return
+    }
+    if (!requestedResponsibleId || requestedResponsibleId !== authenticatedResponsibleId) {
+      response.status(404).json({ error: 'Responsável não encontrado.' })
+      return
+    }
+
+    const data: Prisma.responsavelUpdateInput = {}
+    if ('name' in body || 'nome' in body) {
+      const nome = body.nome ?? body.name
+      if (typeof nome !== 'string' || nome.trim().length < 2 || nome.trim().length > 150) {
+        response.status(400).json({ error: 'Nome inválido.' })
+        return
+      }
+      data.nome = nome.trim()
+    }
+    if ('email' in body) {
+      if (typeof body.email !== 'string' || !body.email.trim() || body.email.trim().length > 255) {
+        response.status(400).json({ error: 'E-mail inválido.' })
+        return
+      }
+      data.email = body.email.trim().toLowerCase()
+    }
+    if ('phone' in body || 'telefone' in body) {
+      const telefone = body.telefone ?? body.phone
+      if (typeof telefone !== 'string' || !telefone.trim() || telefone.trim().length > 20) {
+        response.status(400).json({ error: 'Telefone inválido.' })
+        return
+      }
+      data.telefone = telefone.trim()
+    }
+    if (Object.keys(data).length === 0) {
+      response.status(400).json({ error: 'Informe pelo menos um campo para atualizar.' })
+      return
+    }
+
+    try {
+      const responsible = await database.responsavel.update({
+        where: { id_responsavel: authenticatedResponsibleId },
+        data,
+        select: {
+          id_responsavel: true,
+          nome: true,
+          email: true,
+          telefone: true,
+          orgao: { select: { id_orgao: true, nome: true } },
+        },
+      })
+      response.json({
+        user: {
+          id: responsible.id_responsavel,
+          name: responsible.nome,
+          email: responsible.email,
+          phone: responsible.telefone,
+          role: 'RESPONSIBLE',
+          orgao: responsible.orgao ?? null,
+        },
+      })
+    } catch (error) {
+      handlePrismaError(error, response, 'update-own-responsible')
+    }
+  })
   // Retorna somente o perfil do usuário autenticado.
   // QUEM USA: nenhuma tela hoje (o perfil vem de /api/auth/session).
   // MIDDLEWARE: authenticate. PRISMA: usuario (findUnique).

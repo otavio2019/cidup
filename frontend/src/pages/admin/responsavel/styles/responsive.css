@@ -1,5 +1,9 @@
 /* Regras responsivas e ajustes para telas menores. */
   @media (max-width: 760px) {
+    .rp-chart {
+      height: 206px;
+    }
+
     .rp-shell {
       grid-template-columns: minmax(0, 1fr);
       grid-template-rows: auto auto;
@@ -136,10 +140,28 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
+    .rp-report-actions {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .rp-period-select {
+      flex: 1;
+    }
+
+    .rp-export-bottom {
+      align-self: center;
+      flex: 1;
+      width: auto;
+    }
+
     .rp-dashboard-grid,
     .rp-report-grid,
     .rp-detail-grid,
-    .rp-settings-grid {
+    .rp-settings-grid,
+    .rp-dashboard-secondary-grid {
       grid-template-columns: minmax(0, 1fr);
     }
 
@@ -204,6 +226,51 @@
   }
 
   @media (max-width: 480px) {
+    .rp-report-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .rp-export-bottom {
+      align-self: stretch;
+      width: 100%;
+    }
+
+    .rp-status-overview {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      gap: 16px;
+      padding-top: 18px;
+    }
+
+    .rp-status-legend {
+      width: 100%;
+    }
+
+    .rp-metric-link {
+      grid-template-columns: 36px minmax(0, 1fr);
+      column-gap: 9px;
+      min-height: 96px;
+    }
+
+    .rp-metric-icon {
+      width: 36px;
+      height: 36px;
+    }
+
+    .rp-metric-link > strong {
+      font-size: 24px;
+    }
+
+    .rp-activity-item .rp-status {
+      display: none;
+    }
+
+    .rp-modern-chart {
+      height: 150px;
+      gap: 7px;
+    }
+
     .rp-topbar h2 {
       font-size: 12px;
     }

@@ -3,7 +3,6 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { NotificationBell } from '../../pages/admin/responsavel/components/NotificationBell'
 import { apiRequest } from '../../services/api'
 import { logoutCitizen } from '../../services/citizenSession'
-import CitizenPushButton from './CitizenPushButton'
 
 type CompactProfile = {
   name?: string
@@ -20,7 +19,6 @@ function readCompactProfile(): CompactProfile {
   }
 }
 
-// Antonio - Atividade 10: menu ☰ do cabeçalho do cidadão no celular (até 980px). Reúne, nesta ordem, Meu perfil, Notificações (mesmo NotificationBell + "Ativar avisos"), Central de ajuda e Sair, que antes ficavam soltos no cabeçalho.
 function CitizenMobileMenu() {
   const [isOpen, setIsOpen] = useState(false)
   const [unreadCount, setUnreadCount] = useState(0)
@@ -130,7 +128,6 @@ function CitizenMobileMenu() {
             Notificações
             {unreadCount > 0 && <span className="citizen-menu-unread">{unreadLabel} não lidas</span>}
           </div>
-          <CitizenPushButton />
           <NotificationBell inline onUnreadCountChange={setUnreadCount} onToastOpen={() => setIsOpen(true)} />
         </section>
 

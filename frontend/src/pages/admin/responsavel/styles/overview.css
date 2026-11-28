@@ -148,7 +148,7 @@
     margin: 0 0 22px;
   }
 
-  .rp-activity-item > span {
+  .rp-activity-item > .rp-activity-status {
     width: 18px;
     height: 18px;
     flex: 0 0 18px;
@@ -196,6 +196,295 @@
     color: #0c4e9c;
     text-decoration: underline;
   }
+
+  .rp-metric-link {
+    position: relative;
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    column-gap: 12px;
+    text-decoration: none;
+    transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+  }
+
+  .rp-metric-link:hover,
+  .rp-metric-link:focus-visible {
+    border-color: #b8cce0;
+    box-shadow: 0 10px 24px rgba(30, 76, 117, .10);
+    transform: translateY(-2px);
+  }
+
+  .rp-metric-link:focus-visible {
+    outline: 3px solid #d8eafa;
+    outline-offset: 2px;
+  }
+
+  .rp-metric-icon {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    grid-row: 1 / 4;
+    align-self: center;
+    place-items: center;
+    border-radius: 12px;
+  }
+
+  .rp-metric-icon svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .rp-metric-icon-blue { color: #1768c5; background: #eaf3fc; }
+  .rp-metric-icon-gold { color: #9c720e; background: #fff5d9; }
+  .rp-metric-icon-green { color: #39814c; background: #eaf5ec; }
+  .rp-metric-icon-teal { color: #438070; background: #e8f3f0; }
+  .rp-metric-link .rp-metric-label,
+  .rp-metric-link > strong,
+  .rp-metric-link > small {
+    grid-column: 2;
+  }
+
+  .rp-metric-link .rp-metric-label { font-size: 11px; }
+  .rp-metric-link > strong { margin-top: 2px; font-size: 30px; }
+  .rp-metric-link > small { margin-top: 3px; }
+
+  .rp-metric-arrow {
+    position: absolute;
+    right: 14px;
+    bottom: 12px;
+    color: var(--rp-muted);
+    font-size: 14px;
+  }
+
+  .rp-dashboard-panel-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .rp-dashboard-panel-heading p {
+    margin: 4px 0 0;
+    color: var(--rp-muted);
+    font-size: 11px;
+  }
+
+  .rp-dashboard-panel-heading a {
+    color: var(--rp-blue);
+    font-size: 11px;
+    font-weight: 750;
+    text-decoration: none;
+  }
+
+  .rp-status-overview {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    align-items: center;
+    gap: 26px;
+    min-height: 220px;
+  }
+
+  .rp-status-donut {
+    display: grid;
+    width: 150px;
+    height: 150px;
+    place-items: center;
+    border-radius: 50%;
+  }
+
+  .rp-status-donut > div {
+    display: grid;
+    width: 92px;
+    height: 92px;
+    place-content: center;
+    border-radius: 50%;
+    background: var(--rp-paper);
+    text-align: center;
+  }
+
+  .rp-status-donut strong {
+    font-size: 28px;
+    line-height: 1;
+  }
+
+  .rp-status-donut span {
+    margin-top: 5px;
+    color: var(--rp-muted);
+    font-size: 10px;
+  }
+
+  .rp-status-legend {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .rp-status-legend-item {
+    display: grid;
+    grid-template-columns: 8px minmax(0, 1fr) auto 38px;
+    align-items: center;
+    gap: 7px;
+    min-height: 42px;
+    padding: 7px 8px;
+    border-radius: 8px;
+    color: var(--rp-ink);
+    font-size: 10px;
+    text-decoration: none;
+  }
+
+  .rp-status-legend-item:hover {
+    background: #f5f8fb;
+  }
+
+  .rp-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  .rp-status-legend-item small {
+    grid-column: 4;
+    justify-self: end;
+    color: var(--rp-muted);
+    font-size: 9px;
+  }
+
+  .rp-status-legend-item strong {
+    grid-row: 1;
+    grid-column: 3;
+    justify-self: end;
+  }
+
+  .rp-dashboard-secondary-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(260px, .9fr);
+    gap: 20px;
+    margin-top: 20px;
+  }
+
+  .rp-modern-chart {
+    display: flex;
+    height: 180px;
+    align-items: flex-end;
+    gap: 14px;
+    margin-top: 12px;
+  }
+
+  .rp-modern-chart-column {
+    display: grid;
+    height: 100%;
+    flex: 1;
+    grid-template-rows: 18px minmax(0, 1fr) 20px;
+    align-items: end;
+    text-align: center;
+  }
+
+  .rp-modern-chart-value {
+    color: var(--rp-muted);
+    font-size: 9px;
+  }
+
+  .rp-modern-chart-track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: flex-end;
+    border-radius: 8px 8px 3px 3px;
+    background: #f1f5f8;
+  }
+
+  .rp-modern-chart-track span {
+    width: 100%;
+    min-height: 12px;
+    border-radius: 8px 8px 3px 3px;
+    background: linear-gradient(180deg, #77b2df, #1768c5);
+  }
+
+  .rp-modern-chart-column small {
+    margin-top: 6px;
+    color: var(--rp-muted);
+    font-size: 9px;
+  }
+
+  .rp-category-bars {
+    display: grid;
+    gap: 13px;
+    margin-top: 16px;
+  }
+
+  .rp-category-row > div:first-child {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 6px;
+    font-size: 10px;
+  }
+
+  .rp-category-row strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .rp-category-track {
+    height: 7px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #edf2f5;
+  }
+
+  .rp-category-track span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: #438070;
+  }
+
+  .rp-activity-item {
+    align-items: center;
+    min-height: 48px;
+    margin: 0;
+    padding: 8px 6px;
+    border-bottom: 1px solid #edf2f5;
+    border-radius: 8px;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .rp-activity-item:last-child { border-bottom: 0; }
+  .rp-activity-item:hover { background: #f7fafc; }
+  .rp-activity-copy { min-width: 0; flex: 1; }
+  .rp-activity-item strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .rp-activity-item .rp-status {
+    min-width: 0;
+    min-height: 24px;
+    flex: 0 0 auto;
+    padding: 5px 9px;
+    font-size: 10px;
+  }
+
+  .rp-activity-status {
+    width: 10px;
+    height: 10px;
+    flex-basis: 10px;
+    border: 0;
+  }
+  .rp-activity-status.rp-status-recebida { background: var(--color-info); }
+  .rp-activity-status.rp-status-em-análise { background: var(--color-primary); }
+  .rp-activity-status.rp-status-em-atendimento { background: var(--color-warning); }
+  .rp-activity-status.rp-status-resolvida { background: var(--color-success); }
+  .rp-activity-status.rp-status-negada { background: var(--color-danger); }
+  .rp-activity-status.rp-status-encaminhada { background: var(--color-info); }
 
   .rp-primary-button,
   .rp-outline-button {
@@ -261,8 +550,8 @@
     justify-content: center;
     padding: 6px 12px;
     border-radius: 999px;
-    background: #e9f3fb;
-    color: #1768c5;
+    background: var(--color-info-soft);
+    color: var(--color-info);
     font: inherit;
     font-size: 12px;
     font-weight: 750;
@@ -270,19 +559,30 @@
     white-space: nowrap;
   }
 
+  .rp-status-recebida,
+  .rp-status-encaminhada {
+    color: var(--color-info);
+    background: var(--color-info-soft);
+  }
+
   .rp-status-em-análise {
-    color: #986400;
-    background: #fff3d5;
+    color: var(--color-primary);
+    background: var(--color-primary-soft);
   }
 
   .rp-status-em-atendimento {
-    color: #246b95;
-    background: #e4f2f8;
+    color: var(--color-warning);
+    background: var(--color-warning-soft);
   }
 
   .rp-status-resolvida {
-    color: #367849;
-    background: #e7f4e9;
+    color: var(--color-success);
+    background: var(--color-success-soft);
+  }
+
+  .rp-status-negada {
+    color: var(--color-danger);
+    background: var(--color-danger-soft);
   }
 
   .rp-detail-grid {
@@ -452,6 +752,25 @@
     flex-direction: column;
     gap: 15px;
     padding: 18px 20px;
+  }
+
+  .rp-profile-edit-form {
+    display: grid;
+    gap: 12px;
+  }
+
+  .rp-profile-edit-form label {
+    display: grid;
+    gap: 7px;
+    color: var(--rp-muted);
+    font-size: 10px;
+    font-weight: 650;
+  }
+
+  .rp-profile-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
   }
 
   .rp-update-panel label,

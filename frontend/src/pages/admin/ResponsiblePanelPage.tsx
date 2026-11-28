@@ -166,6 +166,19 @@ function ResponsiblePanelPage() {
     ? 'Detalhes da denúncia'
     : sectionHeadings[section] ?? 'Painel'
 
+  function openDashboardStatus(status: string) {
+    setSelectedProtocol(null)
+    setStatusFilter(status)
+    navigate('/responsavel/denuncias')
+  }
+
+  function openDashboardComplaint(complaint: AdminComplaint) {
+    setSelectedProtocol(complaint.protocol)
+    setStatus(complaint.status)
+    setSector(complaint.sectorId ? complaint.sector : '')
+    navigate('/responsavel/denuncias')
+  }
+
   // Salva status e órgão da denúncia e registra a observação quando informada.
   async function saveComplaintUpdate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -290,8 +303,12 @@ function ResponsiblePanelPage() {
         : section === 'relatorios'
           ? <ReportsSection complaints={periodComplaints} categories={categories} period={period} periodOptions={periodOptions} onPeriodChange={setPeriod} onExport={exportReport} />
           : section === 'configuracoes'
-            ? <SettingsSection profile={profile} />
-            : <DashboardSection complaints={complaints} />
+            ? <SettingsSection profile={profile} onProfileUpdated={setProfile} />
+            : <DashboardSection
+                complaints={complaints}
+                onOpenStatus={openDashboardStatus}
+                onOpenComplaint={openDashboardComplaint}
+              />
 
   return (
     <ResponsiblePanelLayout
