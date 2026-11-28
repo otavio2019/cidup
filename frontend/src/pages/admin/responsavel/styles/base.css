@@ -583,7 +583,7 @@
   }
 
   .rp-content {
-    width: min(1180px, 100%);
+    width: min(1800px, 100%);
     margin: 0 auto;
-    padding: 28px 32px 40px;
+    padding: clamp(28px, 2vw, 44px) clamp(24px, 2.5vw, 48px) 48px;
   }
