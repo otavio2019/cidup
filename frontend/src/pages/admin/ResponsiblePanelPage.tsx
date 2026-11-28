@@ -54,6 +54,8 @@ function ResponsiblePanelPage() {
   const [query, setQuery] = useState('')
   const [statusFilter, setStatusFilter] = useState('Todos')
   const [period, setPeriod] = useState(ALL_PERIODS)
+  const [reportCategoryFilter, setReportCategoryFilter] = useState('Todos')
+  const [reportStatusFilter, setReportStatusFilter] = useState('Todos')
   const [sector, setSector] = useState('')
   const [status, setStatus] = useState<ComplaintStatus>('Recebida')
   const [observation, setObservation] = useState('')
@@ -139,6 +141,26 @@ function ResponsiblePanelPage() {
     })
     return [...counts.entries()].sort((a, b) => b[1] - a[1])
   }, [periodComplaints])
+  const reportCategoryOptions = useMemo(
+    () => [...new Set(periodComplaints
+      .filter((complaint) => reportStatusFilter === 'Todos' || complaint.status === reportStatusFilter)
+      .flatMap((complaint) => complaint.categories))].sort((a, b) => a.localeCompare(b, 'pt-BR')),
+    [periodComplaints, reportStatusFilter],
+  )
+  const reportComplaints = useMemo(
+    () => periodComplaints.filter((complaint) =>
+      (reportStatusFilter === 'Todos' || complaint.status === reportStatusFilter)
+      && (reportCategoryFilter === 'Todos' || complaint.categories.includes(reportCategoryFilter)),
+    ),
+    [periodComplaints, reportStatusFilter, reportCategoryFilter],
+  )
+  const reportCategories = useMemo(() => {
+    const counts = new Map<string, number>()
+    reportComplaints.forEach((complaint) => {
+      complaint.categories.forEach((category) => counts.set(category, (counts.get(category) ?? 0) + 1))
+    })
+    return [...counts.entries()].sort((a, b) => b[1] - a[1])
+  }, [reportComplaints])
   // Filtra denúncias pelo texto, status e período escolhidos no painel.
   const visibleComplaints = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase('pt-BR')
@@ -222,14 +244,14 @@ function ResponsiblePanelPage() {
   }
 
   // Exporta para CSV o conjunto de denúncias do período selecionado.
-  function exportReport() {
+  function exportReport(source: AdminComplaint[] = periodComplaints) {
     const rows = [
       [
         'Protocolo', 'Denúncia', 'Nome do cidadão', 'CPF', 'E-mail', 'Telefone',
         'Descrição completa', 'Endereço', 'Latitude', 'Longitude', 'Órgão responsável',
         'Status', 'Categorias', 'Histórico e observações', 'Data da última atualização', 'Foto / link',
       ],
-      ...periodComplaints.map((complaint) => [
+      ...source.map((complaint) => [
         complaint.protocol,
         complaint.title,
         complaint.citizen,
@@ -301,7 +323,19 @@ function ResponsiblePanelPage() {
     : section === 'tipos'
         ? <ComplaintTypesSection categories={categories} />
         : section === 'relatorios'
-          ? <ReportsSection complaints={periodComplaints} categories={categories} period={period} periodOptions={periodOptions} onPeriodChange={setPeriod} onExport={exportReport} />
+          ? <ReportsSection
+              complaints={reportComplaints}
+              categories={reportCategories}
+              categoryOptions={reportCategoryOptions}
+              period={period}
+              periodOptions={periodOptions}
+              categoryFilter={reportCategoryFilter}
+              statusFilter={reportStatusFilter}
+              onPeriodChange={setPeriod}
+              onCategoryChange={setReportCategoryFilter}
+              onStatusChange={setReportStatusFilter}
+              onExport={() => exportReport(reportComplaints)}
+            />
           : section === 'configuracoes'
             ? <SettingsSection profile={profile} onProfileUpdated={setProfile} />
             : <DashboardSection
