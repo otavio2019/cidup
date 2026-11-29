@@ -61,6 +61,7 @@ type ResponsiblePanelLayoutProps = {
   loadError: string
   onLogout: () => void
   onNavigate: () => void
+  onNotificationComplaintOpen: (complaintId: number) => void
 }
 
 // Monta a navegação, o cabeçalho e a área de conteúdo do painel responsável.
@@ -76,6 +77,7 @@ export function ResponsiblePanelLayout({
   loadError,
   onLogout,
   onNavigate,
+  onNotificationComplaintOpen,
 }: ResponsiblePanelLayoutProps) {
   const [isCollapsed, setIsCollapsed] = useState(() => localStorage.getItem('cidup-responsible-sidebar') === 'collapsed')
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
@@ -191,7 +193,7 @@ export function ResponsiblePanelLayout({
         <header className="rp-topbar">
           <h2>{heading}</h2>
           <div className="rp-topbar-actions">
-            <NotificationBell />
+            <NotificationBell onComplaintOpen={onNotificationComplaintOpen} />
             <NavLink className="rp-profile-button" to="/responsavel/configuracoes" aria-label="Editar perfil do responsável" title="Editar perfil">
               <span className="rp-profile-avatar">{initials}</span>
               <span className="rp-profile-copy">

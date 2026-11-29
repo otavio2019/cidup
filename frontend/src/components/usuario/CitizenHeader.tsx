@@ -24,6 +24,7 @@ function getCompactHeader() {
 function CitizenHeader({ active }: { active: CitizenSection }) {
   // Ativa o menu compacto somente em celulares.
   const isCompact = useSyncExternalStore(subscribeCompactHeader, getCompactHeader, () => false)
+  const [unreadCount, setUnreadCount] = useState(0)
   const [profile, setProfile] = useState<{ name?: string; photo?: string | null }>(() => {
     try {
       const stored = localStorage.getItem('cidup-profile')
@@ -61,7 +62,12 @@ function CitizenHeader({ active }: { active: CitizenSection }) {
         <Link className={active === 'map' ? 'active' : undefined} to="/mapa">Mapa</Link>
       </nav>
 
-      {isCompact ? <CitizenMobileMenu /> : (
+      {isCompact ? (
+        <div className="citizen-header-actions citizen-mobile-header-actions">
+          <NotificationBell onUnreadCountChange={setUnreadCount} />
+          <CitizenMobileMenu unreadCount={unreadCount} />
+        </div>
+      ) : (
         <div className="citizen-header-actions">
           <NotificationBell />
           <Link

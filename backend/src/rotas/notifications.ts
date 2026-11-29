@@ -62,19 +62,30 @@ export function registerNotificationRoutes({ app, database, authenticate }: Rout
     }
     const where = isResponsibleRequest(request) ? { id_responsavel: principalId } : { id_usuario: principalId }
     try {
-      const [notifications, unreadCount, unreadByType] = await Promise.all([
+      const [notifications, unreadCount, unreadByType, totalCount] = await Promise.all([
         database.notificacao.findMany({
           where,
           orderBy: { data_criacao: 'desc' },
           take: 50,
-          select: { id: true, titulo: true, mensagem: true, tipo: true, lida: true, data_criacao: true, id_denuncia: true },
+          select: {
+            id: true,
+            titulo: true,
+            mensagem: true,
+            tipo: true,
+            lida: true,
+            data_criacao: true,
+            id_denuncia: true,
+            denuncia: { select: { tipo: true, categorias: true } },
+          },
         }),
         database.notificacao.count({ where: { ...where, lida: false } }),
         database.notificacao.groupBy({ by: ['tipo'], where: { ...where, lida: false }, _count: { _all: true } }),
+        database.notificacao.count({ where }),
       ])
       response.json({
         notifications: notifications.map(notificationResponse),
         unreadCount,
+        totalCount,
         unreadByType: Object.fromEntries(unreadByType.map((item) => [item.tipo, item._count._all])),
       })
     } catch (error) {

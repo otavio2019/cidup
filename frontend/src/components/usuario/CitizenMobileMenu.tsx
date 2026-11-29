@@ -1,6 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { NotificationBell } from '../../pages/admin/responsavel/components/NotificationBell'
 import { apiRequest } from '../../services/api'
 import { logoutCitizen } from '../../services/citizenSession'
 
@@ -19,9 +18,8 @@ function readCompactProfile(): CompactProfile {
   }
 }
 
-function CitizenMobileMenu() {
+function CitizenMobileMenu({ unreadCount }: { unreadCount: number }) {
   const [isOpen, setIsOpen] = useState(false)
-  const [unreadCount, setUnreadCount] = useState(0)
   const [logoutError, setLogoutError] = useState('')
   const [isLoggingOut, setIsLoggingOut] = useState(false)
   const [profile, setProfile] = useState<CompactProfile>(() => readCompactProfile())
@@ -117,19 +115,6 @@ function CitizenMobileMenu() {
           </span>
           Meu perfil
         </Link>
-
-        <section className="citizen-menu-notifications" aria-label="Notificações">
-          <div className="citizen-menu-item citizen-menu-heading">
-            <span className="citizen-menu-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </span>
-            Notificações
-            {unreadCount > 0 && <span className="citizen-menu-unread">{unreadLabel} não lidas</span>}
-          </div>
-          <NotificationBell inline onUnreadCountChange={setUnreadCount} onToastOpen={() => setIsOpen(true)} />
-        </section>
 
         <Link className="citizen-menu-item" to="/dashboard#ajuda" onClick={closeMenu}>
           <span className="citizen-menu-icon" aria-hidden="true">?</span>

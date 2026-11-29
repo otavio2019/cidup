@@ -1638,6 +1638,31 @@
     display: none;
   }
 
+  .citizen-mobile-header-actions {
+    margin-left: auto;
+  }
+
+  .citizen-mobile-header-actions .citizen-menu {
+    margin-left: 0;
+  }
+
+  .citizen-mobile-header-actions .rp-notification-button {
+    width: 44px;
+    height: 44px;
+    border-color: var(--citizen-line);
+    border-radius: 10px;
+    color: var(--citizen-ink);
+    background: #f5f7fa;
+  }
+
+  .citizen-mobile-header-actions .rp-notification-panel {
+    top: 50px;
+    right: -52px;
+    width: min(440px, calc(100vw - 24px));
+    max-height: calc(100vh - 92px);
+    max-height: calc(100dvh - 92px);
+  }
+
   .citizen-header .profile-button {
     padding: 9px 10px;
     font-size: 12px;
@@ -2579,6 +2604,10 @@
     display: none;
   }
 
+  .citizen-menu .rp-notification-panel-inline .rp-notification-heading > div {
+    display: none;
+  }
+
   .citizen-menu .rp-notification-panel-inline .rp-notification-heading button {
     min-height: 44px;
     padding: 0 4px;
@@ -2589,18 +2618,24 @@
   /* Antonio - Atividade 10: notificações com toque confortável (mín. 44px) e textos legíveis no celular (original: padding 12px 15px, fontes 12px/11px). */
   .citizen-menu .rp-notification-panel-inline .rp-notification-item button {
     min-height: 44px;
-    padding: 10px 16px 10px 52px;
+    grid-template-columns: 30px minmax(0, 1fr) 8px;
+    gap: 8px;
+    padding: 10px 12px;
   }
 
   .citizen-menu .rp-notification-panel-inline .rp-notification-item strong {
     font-size: 13px;
   }
 
-  .citizen-menu .rp-notification-panel-inline .rp-notification-item span,
-  .citizen-menu .rp-notification-panel-inline .rp-notification-item small,
+  .citizen-menu .rp-notification-panel-inline .rp-notification-message,
   .citizen-menu .rp-notification-panel-inline .rp-notification-empty {
     font-size: 12px;
     overflow-wrap: anywhere;
+  }
+
+  .citizen-menu .rp-notification-panel-inline .rp-notification-filters button {
+    min-height: 40px;
+    padding: 0 9px;
   }
 
   .citizen-menu .rp-notification-panel-inline .rp-notification-empty {

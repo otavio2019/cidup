@@ -356,6 +356,16 @@ function ResponsiblePanelPage() {
       loadError={loadError}
       onLogout={() => void handleLogout()}
       onNavigate={() => setSelectedProtocol(null)}
+      onNotificationComplaintOpen={(complaintId) => {
+        const complaint = complaints.find((item) => item.id === complaintId)
+        if (!complaint) {
+          setLoadError(`A denúncia CIDUP-${complaintId} não está disponível para este responsável.`)
+          return
+        }
+        setSelectedProtocol(complaint.protocol)
+        setStatus(complaint.status)
+        setSector(complaint.sectorId ? complaint.sector : '')
+      }}
     >
       {loading ? <p className="rp-empty-state" aria-busy="true">Carregando dados do painel...</p> : body}
     </ResponsiblePanelLayout>

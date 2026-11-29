@@ -120,6 +120,7 @@ export function notificationResponse(notification: {
   lida: boolean
   data_criacao: Date
   id_denuncia: number | null
+  denuncia?: { tipo: string; categorias: string[] } | null
 }) {
   return {
     id: notification.id,
@@ -129,5 +130,6 @@ export function notificationResponse(notification: {
     read: notification.lida,
     createdAt: notification.data_criacao.toISOString(),
     complaintId: notification.id_denuncia,
+    category: notification.denuncia?.categorias[0] ?? notification.denuncia?.tipo ?? null,
   }
 }

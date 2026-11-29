@@ -421,6 +421,15 @@ export function installDatabaseMocks(database: PrismaClient) {
       return matchingNotifications(record(args.where))
         .sort((a, b) => b.data_criacao.getTime() - a.data_criacao.getTime())
         .slice(0, Number(args.take))
+        .map((item) => {
+          const complaint = item.id_denuncia === null ? null : complaints.get(item.id_denuncia)
+          return {
+            ...item,
+            denuncia: complaint
+              ? { tipo: complaint.tipo, categorias: complaint.categorias }
+              : null,
+          }
+        })
     },
     async count(args) {
       return matchingNotifications(record(args.where)).length

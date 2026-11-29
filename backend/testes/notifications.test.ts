@@ -22,11 +22,18 @@ test('notificações são criadas e isoladas por cidadão e responsável', async
   assert.equal(created.status, 201)
 
   const citizenResponse = await callApi('/api/notificacoes', { headers: { Cookie: citizen } })
-  const citizenBody = await citizenResponse.json() as { notifications: Array<{ id: number; type: string }>; unreadCount: number; unreadByType: Record<string, number> }
+  const citizenBody = await citizenResponse.json() as {
+    notifications: Array<{ id: number; type: string; category: string | null }>
+    unreadCount: number
+    totalCount: number
+    unreadByType: Record<string, number>
+  }
   assert.equal(citizenResponse.status, 200)
   assert.equal(citizenBody.unreadCount, 1)
+  assert.equal(citizenBody.totalCount, 1)
   assert.equal(citizenBody.unreadByType.COMPLAINT_RECEIVED, 1)
   assert.equal(citizenBody.notifications[0]?.type, 'COMPLAINT_RECEIVED')
+  assert.equal(citizenBody.notifications[0]?.category, 'Buraco ou problema na via')
   const citizenNotificationId = citizenBody.notifications[0]!.id
 
   const responsibleResponse = await callApi('/api/notifications', { headers: { Cookie: responsible } })
@@ -48,6 +55,10 @@ test('notificações são criadas e isoladas por cidadão e responsável', async
   })
   assert.equal(read.status, 204)
   assert.equal(notifications.get(citizenNotificationId)?.lida, true)
+  const afterRead = await callApi('/api/notifications', { headers: { Cookie: citizen } })
+  const afterReadBody = await afterRead.json() as { totalCount: number; unreadCount: number }
+  assert.equal(afterReadBody.totalCount, 1)
+  assert.equal(afterReadBody.unreadCount, 0)
   const readAll = await callApi('/api/notifications/read-all', {
     method: 'PATCH',
     headers: { Cookie: responsible },
