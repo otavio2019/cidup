@@ -9,7 +9,7 @@
   --citizen-card-shadow: var(--shadow-card);
   /* Antonio - Atividade 1: paleta única de cores dos status, usada nos cards de resumo da tela inicial do cidadão. */
   --status-recebida: #321ce4;
-  --status-em-analise: #f01822;
+  --status-em-analise: #3273b1;
   --status-em-atendimento: #f49b00;
   --status-resolvida: #00be5a;
   --status-negada: #c62828;
