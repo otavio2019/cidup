@@ -1,12 +1,11 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { NotificationBell } from '../../pages/admin/responsavel/components/NotificationBell'
 import { apiRequest } from '../../services/api'
-import CitizenMobileMenu from './CitizenMobileMenu'
 
 type CitizenSection = 'home' | 'create' | 'complaints' | 'map' | 'profile'
 
-// Em celulares até 680px, usa o menu compacto; tablets mantêm a navegação e os controles de desktop.
+// Em celulares até 680px, usa o cabeçalho compacto; tablets mantêm a navegação de desktop.
 const COMPACT_HEADER_QUERY = '(max-width: 680px)'
 
 function subscribeCompactHeader(onChange: () => void) {
@@ -22,9 +21,9 @@ function getCompactHeader() {
 
 // Renderiza a navegação principal do cidadão e destaca a seção em que ele está.
 function CitizenHeader({ active }: { active: CitizenSection }) {
-  // Ativa o menu compacto somente em celulares.
+  // Ativa o cabeçalho compacto somente em celulares.
   const isCompact = useSyncExternalStore(subscribeCompactHeader, getCompactHeader, () => false)
-  const [unreadCount, setUnreadCount] = useState(0)
+  const navigate = useNavigate()
   const [profile, setProfile] = useState<{ name?: string; photo?: string | null }>(() => {
     try {
       const stored = localStorage.getItem('cidup-profile')
@@ -62,26 +61,25 @@ function CitizenHeader({ active }: { active: CitizenSection }) {
         <Link className={active === 'map' ? 'active' : undefined} to="/mapa">Mapa</Link>
       </nav>
 
-      {isCompact ? (
-        <div className="citizen-header-actions citizen-mobile-header-actions">
-          <NotificationBell onUnreadCountChange={setUnreadCount} />
-          <CitizenMobileMenu unreadCount={unreadCount} />
-        </div>
-      ) : (
-        <div className="citizen-header-actions">
-          <NotificationBell />
-          <Link
-            className="citizen-navbar-profile-link"
-            to="/perfil"
-            aria-label="Abrir meu perfil"
-            title="Meu perfil"
-          >
-            {profile.photo
-              ? <img className="citizen-navbar-profile-photo" src={profile.photo} alt="" />
-              : <span className="profile-icon citizen-navbar-profile-placeholder" aria-hidden="true">{(profile.name ?? 'C').slice(0, 1).toUpperCase()}</span>}
-          </Link>
-        </div>
-      )}
+      <div className={`citizen-header-actions${isCompact ? ' citizen-mobile-header-actions' : ''}`}>
+        <NotificationBell />
+        <Link
+          className={`citizen-navbar-profile-link${active === 'profile' ? ' is-active' : ''}`}
+          to="/perfil"
+          onClick={(event) => {
+            if (active === 'profile') {
+              event.preventDefault()
+              navigate(-1)
+            }
+          }}
+          aria-label={active === 'profile' ? 'Voltar à página anterior' : 'Abrir meu perfil'}
+          title={active === 'profile' ? 'Voltar à página anterior' : 'Meu perfil'}
+        >
+          {profile.photo
+            ? <img className="citizen-navbar-profile-photo" src={profile.photo} alt="" />
+            : <span className="profile-icon citizen-navbar-profile-placeholder" aria-hidden="true">{(profile.name ?? 'C').slice(0, 1).toUpperCase()}</span>}
+        </Link>
+      </div>
     </header>
   )
 }

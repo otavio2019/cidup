@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { apiRequest, type Complaint } from '../../services/api'
 import CitizenMobileNav from '../../components/usuario/CitizenMobileNav'
 import CitizenHeader from '../../components/usuario/CitizenHeader'
@@ -61,7 +61,9 @@ function Header() {
 	// Carrega uma denúncia do protocolo informado e monta sua linha do tempo de status.
 		function ComplaintDetailsPage() {
 			const { protocol } = useParams()
+			const location = useLocation()
 			const navigate = useNavigate()
+			const openedFromArchivedCarousel = (location.state as { openedFromArchivedCarousel?: boolean } | null)?.openedFromArchivedCarousel === true
 			const [complaint, setComplaint] = useState<Complaint | null>(null)
 		const [relatedComplaints, setRelatedComplaints] = useState<RelatedComplaint[]>([])
 		const [relatedForId, setRelatedForId] = useState<number | null>(null)
@@ -138,7 +140,12 @@ function Header() {
 		<main className="my-complaints-page">
 			<Header />
 			<section className="complaints-page-content" aria-labelledby="complaint-details-title">
-				<Link className="complaints-back-link" to="/minhas-denuncias">← Voltar para minhas denúncias</Link>
+				<Link
+					className="complaints-back-link"
+					to={openedFromArchivedCarousel ? '/dashboard' : '/minhas-denuncias'}
+				>
+					{openedFromArchivedCarousel ? '← Voltar às denúncias arquivadas' : '← Voltar para minhas denúncias'}
+				</Link>
 					{loading && hasValidProtocol ? (
 					<p aria-busy="true">Carregando denúncia...</p>
 					) : !hasValidProtocol || error || !complaint ? (

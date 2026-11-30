@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { apiRequest } from '../../services/api'
-// Antonio - Atividade 10: logout compartilhado com o menu ☰ do celular.
+// Encerramento de sessão compartilhado.
 import { logoutCitizen } from '../../services/citizenSession'
 import CitizenMobileNav from '../../components/usuario/CitizenMobileNav'
 import CitizenHeader from '../../components/usuario/CitizenHeader'

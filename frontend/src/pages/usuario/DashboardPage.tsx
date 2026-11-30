@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 // Antonio - Atividade 10: useLocation adicionado para ler a âncora (#ajuda) da URL (original: import { Link, useNavigate }).
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { apiRequest, type Complaint } from '../../services/api'
@@ -21,6 +21,8 @@ const complaintStatusPresentation: Record<string, { label: string; className: st
   CANCELED: { label: 'Cancelada', className: 'status-canceled' },
 }
 
+let archivedCarouselReturnPosition: { horizontal: number; vertical: number } | null = null
+
 // Lê o primeiro nome salvo no perfil para saudar o cidadão.
 function readStoredCitizenName() {
   try {
@@ -34,11 +36,12 @@ function readStoredCitizenName() {
 // Carrega os indicadores das denúncias e reúne atalhos e recursos do painel cidadão.
 function DashboardPage() {
   const navigate = useNavigate()
-  // Antonio - Atividade 10: localização atual, usada para rolar até a âncora vinda do menu ☰ ("Central de ajuda" → /dashboard#ajuda).
+  // Mantém a localização atual para rolar até a seção de ajuda quando a rota inclui essa âncora.
   const location = useLocation()
   const [complaints, setComplaints] = useState<Complaint[]>([])
   const [complaintMessage, setComplaintMessage] = useState('')
   const [archivedComplaints, setArchivedComplaints] = useState<Complaint[]>([])
+  const archivedListRef = useRef<HTMLDivElement>(null)
   const [archivedLoading, setArchivedLoading] = useState(true)
   const [archivedMessage, setArchivedMessage] = useState('')
   // Antonio - Atividade 9: removido o estado logoutError (original: const [logoutError, setLogoutError] = useState('')), sem uso após tirar "Sair" do menu lateral.
@@ -75,6 +78,20 @@ function DashboardPage() {
       .catch((error: unknown) => setArchivedMessage(error instanceof Error ? error.message : 'Não foi possível carregar as denúncias arquivadas.'))
       .finally(() => setArchivedLoading(false))
   }, [])
+
+  useEffect(() => {
+    if (archivedLoading) return
+
+    const position = archivedCarouselReturnPosition
+    if (!position) return
+
+    const list = archivedListRef.current
+    if (list) {
+      list.scrollLeft = position.horizontal
+      window.scrollTo(0, position.vertical)
+    }
+    archivedCarouselReturnPosition = null
+  }, [archivedLoading, archivedComplaints.length])
 
   useEffect(() => {
     apiRequest<{ user: { name?: string } }>('/api/auth/session')
@@ -136,6 +153,18 @@ function DashboardPage() {
   // Conta quantas denúncias têm o status informado.
   const countStatus = (status: string) => complaints.filter((complaint) => complaint.status === status).length
   const deniedCount = countStatus('NOT_SERVED') + countStatus('CANCELLED') + countStatus('CANCELED')
+
+  function scrollArchivedCarousel(direction: 'previous' | 'next') {
+    const list = archivedListRef.current
+    if (!list) return
+
+    const maxScroll = Math.max(0, list.scrollWidth - list.clientWidth)
+    const step = list.clientWidth
+    const target = direction === 'next'
+      ? Math.min(list.scrollLeft + step, maxScroll)
+      : Math.max(list.scrollLeft - step, 0)
+    list.scrollTo({ left: target, behavior: 'smooth' })
+  }
 
   return (
     <main className="dashboard-page">
@@ -245,52 +274,91 @@ function DashboardPage() {
               <span>Não seguirão para atendimento</span>
             </article>
           </div>
-          <section className="dashboard-archived-section" aria-labelledby="archived-title">
-            <div className="dashboard-archived-heading">
-              <div>
-                <p className="complaint-kicker">HISTÓRICO</p>
-                <h3 id="archived-title">Denúncias arquivadas</h3>
-                <p>Consulte as denúncias que você arquivou e acompanhe o status.</p>
-              </div>
-              <span className="dashboard-archived-count" aria-label={`${archivedComplaints.length} denúncias arquivadas`}>
-                {archivedComplaints.length}
-              </span>
+        </div>
+
+        <section className="dashboard-archived-section" aria-labelledby="archived-title">
+          <div className="dashboard-archived-heading">
+            <div className="dashboard-archived-heading-copy">
+              <p className="complaint-kicker">HISTÓRICO</p>
+              <h3 id="archived-title">Denúncias arquivadas</h3>
+              <p>Consulte as denúncias que você arquivou e acompanhe o status.</p>
             </div>
-            {archivedLoading ? (
-              <p aria-busy="true">Carregando denúncias arquivadas...</p>
-            ) : archivedMessage ? (
-              <p className="form-message" role="alert">{archivedMessage}</p>
-            ) : archivedComplaints.length === 0 ? (
-              <p className="dashboard-archived-empty">Você ainda não tem denúncias arquivadas.</p>
-            ) : (
-              <div className="dashboard-archived-list">
-                {archivedComplaints.map((complaint) => {
-                  const status = complaintStatusPresentation[complaint.status] ?? {
-                    label: complaint.status,
-                    className: 'status-received',
-                  }
-                  return (
-                    <article className="dashboard-archived-item" key={complaint.id}>
-                      <div className="my-complaint-header">
-                        <span className="complaint-protocol">{complaint.protocol}</span>
-                        <span className={`status ${status.className}`}>{status.label}</span>
-                      </div>
-                      <div className="dashboard-archived-copy">
-                        <h4>{complaint.title || complaint.type.name || 'Denúncia'}</h4>
-                        <p>{complaint.categories.join(', ')}</p>
-                        <small>Arquivada · {new Date(complaint.registeredAt).toLocaleDateString('pt-BR')}</small>
-                      </div>
-                      <Link className="complaint-details-link" to={`/denuncias/${complaint.id}`}>
-                        Ver detalhes <span aria-hidden="true">→</span>
-                      </Link>
-                    </article>
-                  )
-                })}
+            {archivedComplaints.length > 1 && (
+              <div className="dashboard-archived-carousel-controls" aria-label="Navegação do carrossel">
+                <button
+                  type="button"
+                  aria-label="Denúncias arquivadas anteriores"
+                  aria-controls="archived-complaints-carousel"
+                  onClick={() => scrollArchivedCarousel('previous')}
+                >
+                  <span aria-hidden="true">‹</span>
+                </button>
+                <button
+                  type="button"
+                  aria-label="Próximas denúncias arquivadas"
+                  aria-controls="archived-complaints-carousel"
+                  onClick={() => scrollArchivedCarousel('next')}
+                >
+                  <span aria-hidden="true">›</span>
+                </button>
               </div>
             )}
-          </section>
-
-        </div>
+            <span className="dashboard-archived-count" aria-label={`${archivedComplaints.length} denúncias arquivadas`}>
+              {archivedComplaints.length}
+            </span>
+          </div>
+          {archivedLoading ? (
+            <p aria-busy="true">Carregando denúncias arquivadas...</p>
+          ) : archivedMessage ? (
+            <p className="form-message" role="alert">{archivedMessage}</p>
+          ) : archivedComplaints.length === 0 ? (
+            <p className="dashboard-archived-empty">Você ainda não tem denúncias arquivadas.</p>
+          ) : (
+            <div
+              id="archived-complaints-carousel"
+              className="dashboard-archived-list"
+              ref={archivedListRef}
+              role="region"
+              aria-label="Carrossel de denúncias arquivadas"
+              aria-roledescription="carrossel"
+              tabIndex={0}
+            >
+              {archivedComplaints.map((complaint) => {
+                const status = complaintStatusPresentation[complaint.status] ?? {
+                  label: complaint.status,
+                  className: 'status-received',
+                }
+                return (
+                  <article className="dashboard-archived-item" key={complaint.id}>
+                    <div className="my-complaint-header">
+                      <span className="complaint-protocol">{complaint.protocol}</span>
+                      <span className={`status ${status.className}`}>{status.label}</span>
+                    </div>
+                    <div className="dashboard-archived-copy">
+                      <h4>{complaint.title || complaint.type.name || 'Denúncia'}</h4>
+                      <p>{complaint.categories.join(', ')}</p>
+                      <small>Arquivada · {new Date(complaint.registeredAt).toLocaleDateString('pt-BR')}</small>
+                    </div>
+                    <Link
+                      className="complaint-details-link"
+                      to={`/denuncias/${complaint.id}`}
+                      state={{ openedFromArchivedCarousel: true }}
+                      onClick={(event) => {
+                        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+                        archivedCarouselReturnPosition = {
+                          horizontal: archivedListRef.current?.scrollLeft ?? 0,
+                          vertical: window.scrollY,
+                        }
+                      }}
+                    >
+                      Ver detalhes <span aria-hidden="true">→</span>
+                    </Link>
+                  </article>
+                )
+              })}
+            </div>
+          )}
+        </section>
 
         <aside className="dashboard-sidebar">
           <div className="city-card">

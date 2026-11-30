@@ -197,6 +197,7 @@ a {
   display: grid;
   width: 38px;
   height: 38px;
+  flex: 0 0 38px;
   place-items: center;
   border-radius: 10px;
   color: #ffffff;
@@ -445,13 +446,13 @@ a {
 }
 
 .status-analysis {
-  color: #8a5a00;
-  background: #fff3cd;
+  color: #3273b1;
+  background: #e8f1fb;
 }
 
 .status-solved {
-  color: #236b2c;
-  background: #dcf3df;
+  color: #087a3e;
+  background: #e4f7eb;
 }
 
 .dashboard-sidebar {
@@ -871,18 +872,18 @@ a {
 
 /* Cores de status e superfícies vazias/de detalhe. */
 .status-received {
-  color: #205d4b;
-  background: #e0f1e9;
+  color: #321ce4;
+  background: #eeeaff;
 }
 
 .status-service {
-  color: #285c87;
-  background: #e2eff8;
+  color: #a65f00;
+  background: #fff1d6;
 }
 
 .status-canceled {
-  color: #75483e;
-  background: #f6e8e3;
+  color: #b42318;
+  background: #fde8e7;
 }
 
 .complaints-empty-state,

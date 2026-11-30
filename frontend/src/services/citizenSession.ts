@@ -1,6 +1,6 @@
 import { apiRequest } from './api'
 
-// Antonio - Atividade 10: logout do cidadão extraído de ProfilePage.tsx (original: lógica dentro de handleLogout do perfil) para ser usado pelo perfil e pelo menu ☰ do celular sem duplicar código. Mesmo comportamento: POST /api/auth/logout e, só se der certo, limpa os dados locais. Em caso de falha, lança o erro para quem chamou exibir a mensagem.
+// Centraliza o encerramento da sessão do cidadão para manter o comportamento do perfil consistente.
 export async function logoutCitizen() {
   await apiRequest('/api/auth/logout', { method: 'POST' })
   localStorage.removeItem('cidup-role')
