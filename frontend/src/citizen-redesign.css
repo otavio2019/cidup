@@ -8,11 +8,11 @@
   --citizen-card-radius: var(--radius-lg);
   --citizen-card-shadow: var(--shadow-card);
   /* Antonio - Atividade 1: paleta única de cores dos status, usada nos cards de resumo da tela inicial do cidadão. */
-  --status-recebida: var(--color-info);
-  --status-em-analise: var(--color-primary);
-  --status-em-atendimento: var(--color-warning);
-  --status-resolvida: var(--color-success);
-  --status-negada: var(--color-danger);
+  --status-recebida: #321ce4;
+  --status-em-analise: #f01822;
+  --status-em-atendimento: #f49b00;
+  --status-resolvida: #00be5a;
+  --status-negada: #c62828;
   /* Antonio - Atividade 7: largura máxima única do conteúdo do cabeçalho e das telas do cidadão no desktop (antes cada tela tinha a sua: 1190px, 1040px, 1000px, 850px; o cabeçalho não tinha limite). */
   --citizen-container-width: 1320px;
   /* Antonio - Atividade 7: margem lateral única, igual ao padding lateral que o cabeçalho já usava (clamp(22px, 4vw, 58px)). */
@@ -1168,22 +1168,23 @@
 }
 
 .complaint-detail-heading-actions {
-  display: flex;
-  flex-direction: row;
-  align-items: flex-end;
-  flex-wrap: wrap;
-  gap: 10px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  width: 100%;
+  margin-top: 18px;
 }
 
 .complaint-detail-print {
-  min-height: 38px;
-  padding: 0 12px;
-  border: 1px solid #b9c4ce;
-  border-radius: 6px;
+  width: 100%;
+  min-height: 56px;
+  padding: 0 16px;
+  border: 1px solid #9fc8ea;
+  border-radius: 12px;
   color: var(--citizen-blue);
   background: #fff;
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 16px;
+  font-weight: 800;
 }
 
 .complaint-detail-print:hover {
@@ -1192,19 +1193,65 @@
 }
 
 .complaint-detail-archive {
-  min-height: 38px;
-  padding: 0 12px;
-  border: 1px solid #b9c4ce;
-  border-radius: 6px;
+  width: 100%;
+  min-height: 56px;
+  padding: 0 16px;
+  border: 1px solid #d6c6b4;
+  border-radius: 12px;
   color: #8a4b08;
   background: #fffaf2;
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 16px;
+  font-weight: 800;
 }
 
 .complaint-detail-archive:hover {
   border-color: #c47a24;
   background: #fff3df;
+}
+
+.complaint-detail-heading {
+  display: block;
+}
+
+.complaint-detail-heading .complaint-kicker {
+  margin-bottom: 12px;
+  color: var(--citizen-blue);
+  font-size: 14px;
+  letter-spacing: 1.8px;
+}
+
+.complaint-detail-protocol {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--citizen-blue);
+  font-size: 18px;
+}
+
+.complaint-detail-heading h2 {
+  margin: 0;
+  font-size: clamp(28px, 5vw, 40px);
+}
+
+.complaint-detail-status-row {
+  display: flex;
+  min-height: 76px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 18px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: #f5f7fa;
+  color: var(--citizen-ink);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.complaint-detail-status-row .status {
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-size: 16px;
 }
 
 @media print {

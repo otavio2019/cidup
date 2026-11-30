@@ -5,25 +5,21 @@ import BouncingText from '../../components/BouncingText'
 import { apiRequest } from '../../services/api'
 
 // ===== ESQUECI MINHA SENHA =====
-// O QUE FAZ: pede recuperação de senha informando o CPF ou o e-mail.
+// O QUE FAZ: pede recuperação de senha pelo e-mail.
 // QUEM USA: App.tsx, rota /recuperar-senha; LoginPage.tsx linka para cá.
 // CHAMA: POST /api/auth/forgot-password (via apiRequest em api.ts).
-// DEPOIS: o responsável gera a senha temporária no painel
-//   (GET/POST /api/admin/password-recovery-requests).
 export default function ForgotPasswordPage() {
-  const [identifier, setIdentifier] = useState('')
+  const [email, setEmail] = useState('')
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
   const [loading, setLoading] = useState(false)
 
-  // Com "@" envia como e-mail (link de redefinição); senão, envia só os dígitos do CPF
-  // (pedido ao responsável). Mostra a mensagem neutra devolvida pela API.
+  // Mostra a mensagem neutra devolvida pela API para evitar revelar se a conta existe.
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const value = identifier.trim()
-    const isEmail = value.includes('@')
-    if (!isEmail && value.replace(/\D/g, '').length !== 11) {
-      setError('Informe um CPF com 11 dígitos ou um e-mail válido.')
+    const value = email.trim().toLowerCase()
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) || value.length > 255) {
+      setError('Informe um e-mail válido.')
       setMessage('')
       return
     }
@@ -31,10 +27,9 @@ export default function ForgotPasswordPage() {
     setError('')
     setMessage('')
     try {
-      const payload = isEmail ? { email: value.toLowerCase() } : { cpf: value.replace(/\D/g, '') }
       const result = await apiRequest<{ message: string }>('/api/auth/forgot-password', {
         method: 'POST',
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ email: value }),
       })
       setMessage(result.message)
     } catch (requestError) {
@@ -54,9 +49,9 @@ export default function ForgotPasswordPage() {
         </aside>
         <section className="login-panel" aria-labelledby="forgot-title">
           <div className="mobile-brand"><img className="auth-logo" src={`${import.meta.env.BASE_URL}cidup-logo.png`} alt="CidUp" /></div>
-          <div className="login-panel-header"><p className="panel-kicker">RECUPERAÇÃO DE SENHA</p><h2 id="forgot-title">Esqueci minha senha</h2><p>Informe seu CPF ou e-mail. Pelo e-mail você recebe um link para criar uma nova senha; pelo CPF, o responsável analisa o pedido e envia uma senha temporária.</p></div>
+          <div className="login-panel-header"><p className="panel-kicker">RECUPERAÇÃO DE SENHA</p><h2 id="forgot-title">Esqueci minha senha</h2><p>Informe seu e-mail para receber um link e criar uma nova senha.</p></div>
           <form className="login-form" onSubmit={handleSubmit}>
-            <div className="form-group"><label htmlFor="recovery-identifier">CPF ou e-mail</label><div className="input-wrap"><span className="input-icon" aria-hidden="true">@</span><input id="recovery-identifier" type="text" required maxLength={255} placeholder="000.000.000-00 ou seu@email.com" value={identifier} onChange={(event) => setIdentifier(event.target.value)} autoComplete="username" autoCapitalize="none" spellCheck={false} /></div></div>
+            <div className="form-group"><label htmlFor="recovery-email">E-mail</label><div className="input-wrap"><span className="input-icon" aria-hidden="true">@</span><input id="recovery-email" type="email" required maxLength={255} placeholder="seu@email.com" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" autoCapitalize="none" spellCheck={false} /></div></div>
             <button type="submit" className="login-button" disabled={loading} aria-busy={loading}>
               {loading ? <BouncingText>Enviando solicitação...</BouncingText> : <>Solicitar recuperação<span aria-hidden="true">→</span></>}
             </button>

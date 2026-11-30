@@ -172,7 +172,7 @@ export function NotificationBell({
         <button
           className="rp-notification-button"
           type="button"
-          aria-label={totalCount > 0 ? `Notificações, ${totalCount} no total, ${unreadCount} não lidas` : 'Notificações'}
+          aria-label={unreadCount > 0 ? `Notificações, ${unreadCount} não lidas` : 'Notificações'}
           aria-expanded={isOpen}
           onClick={() => setIsOpen((current) => !current)}
         >
@@ -185,7 +185,7 @@ export function NotificationBell({
               strokeLinejoin="round"
             />
           </svg>
-          {totalCount > 0 && <span className="rp-notification-count">{totalCount > 99 ? '99+' : totalCount}</span>}
+          {unreadCount > 0 && <span className="rp-notification-count">{unreadCount > 99 ? '99+' : unreadCount}</span>}
         </button>
       )}
 
